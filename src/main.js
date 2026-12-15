@@ -492,28 +492,135 @@ if (Capacitor.isNativePlatform()) {
     return index >= 0 && index < LEVEL_ORDER.length - 1 ? LEVEL_ORDER[index + 1] : null;
   }
 
+  function getWordEmoji(word) {
+    const key = String(word || "").toLowerCase();
+    const icons = {
+      hello:"👋", goodbye:"👋", thank:"🙏", please:"🙋", book:"📚", pen:"🖊️",
+      apple:"🍎", bread:"🍞", milk:"🥛", water:"💧", egg:"🥚", rice:"🍚",
+      mother:"👩", father:"👨", sister:"👧", brother:"👦", family:"👨‍👩‍👧‍👦",
+      teacher:"🧑‍🏫", student:"🎒", school:"🏫", chair:"🪑", desk:"🪑",
+      red:"🔴", blue:"🔵", green:"🟢", one:"1️⃣", two:"2️⃣", three:"3️⃣",
+      home:"🏠", room:"🛏️", door:"🚪", window:"🪟", kitchen:"🍳",
+      passport:"🛂", luggage:"🧳", reservation:"📅", ticket:"🎫", menu:"📋",
+      doctor:"🩺", hospital:"🏥", medicine:"💊", exercise:"🏃", weather:"🌦️",
+      forest:"🌲", coast:"🏖️", traffic:"🚦", career:"💼", colleague:"🤝",
+      deadline:"⏰", salary:"💵", research:"🔬", degree:"🎓", device:"📱",
+      privacy:"🔒", algorithm:"🧮", database:"🗄️", innovation:"💡",
+      investment:"📈", strategy:"♟️", policy:"📜", biodiversity:"🦋",
+      hypothesis:"🧪", methodology:"📊", evidence:"🔎", ambiguity:"❔",
+      autonomy:"🧭", integrity:"⚖️", eloquence:"🗣️", resilience:"🌱",
+      paradigm:"🧠", discourse:"💬", ubiquitous:"🌍", ephemeral:"🍃"
+    };
+    return icons[key] || "📘";
+  }
+
   function expandLessonPractice() {
+    const grammarByLevel = {
+      A0: { prompt:"I ___ a student.", answer:"am", options:["am","is","are","be"], tip:"با I از am استفاده می‌کنیم." },
+      A1: { prompt:"She ___ to school every day.", answer:"goes", options:["goes","go","going","went"], tip:"برای he / she / it در حال ساده معمولاً به فعل s اضافه می‌شود." },
+      A2: { prompt:"I have lived here ___ 2020.", answer:"since", options:["since","for","during","from"], tip:"برای شروع یک بازه زمانی مشخص از since استفاده می‌کنیم." },
+      B1: { prompt:"If I ___ more time, I would travel.", answer:"had", options:["had","have","will have","having"], tip:"این ساختار شرطی نوع دوم است: If + past simple, would + verb." },
+      B2: { prompt:"The report ___ by the team yesterday.", answer:"was completed", options:["was completed","completed","is completing","has complete"], tip:"برای مجهول در گذشته از was / were + past participle استفاده می‌کنیم." },
+      C1: { prompt:"Were the proposal to fail, we ___ reconsider our approach.", answer:"would", options:["would","will","can have","have"], tip:"در شرطی رسمی و وارونه، Were ... to با would در جمله اصلی می‌آید." },
+      C2: { prompt:"No sooner ___ the announcement than the audience began applauding.", answer:"had she made", options:["had she made","she had made","did she make","she makes"], tip:"پس از No sooner در ابتدای جمله، وارونگی کمکی و فاعل به‌کار می‌رود." }
+    };
+    const conversationByLevel = {
+      A0: ["A: Hello!  B: ____", "Hello!", ["Hello!","Good night","Apple","Thank you"]],
+      A1: ["A: How are you today?  B: ____", "I'm fine, thanks.", ["I'm fine, thanks.","At seven o'clock.","In the kitchen.","A blue bag."]],
+      A2: ["A: Could I see your passport, please?  B: ____", "Here it is.", ["Here it is.","It is delicious.","I feel tired.","Turn left."]],
+      B1: ["A: When is the project deadline?  B: ____", "It's Friday afternoon.", ["It's Friday afternoon.","I enjoy reading novels.","The weather is sunny.","She is my colleague."]],
+      B2: ["A: How should we proceed with the proposal?  B: ____", "Let's discuss the strategy.", ["Let's discuss the strategy.","I bought a blue shirt.","The station is nearby.","I have a headache."]],
+      C1: ["A: What do the findings suggest?  B: ____", "They support the original hypothesis.", ["They support the original hypothesis.","I usually have breakfast early.","The ticket costs ten euros.","Please open the window."]],
+      C2: ["A: Could you clarify the implication of this claim?  B: ____", "It suggests a broader consequence.", ["It suggests a broader consequence.","I am going to the market.","The book is on the desk.","She likes green apples."]]
+    };
+
     CURRICULUM_UNITS.forEach((unit) => unit.lessons.forEach((lesson) => {
       const words = lesson.newWords || [];
-      if (!words.length || lesson.exercises.length >= 20) return;
+      if (!words.length || lesson.exercises.some((ex) => ex.joghdExtra)) return;
       const generated = [];
       const allFa = words.map((w) => w.fa);
       const allEn = words.map((w) => w.en);
-      words.forEach((word, index) => {
-        const faOptions = [word.fa, ...allFa.filter((v) => v !== word.fa)].slice(0, 4);
-        const enOptions = [word.en, ...allEn.filter((v) => v !== word.en)].slice(0, 4);
-        const originalSentence = word.exEn || word.en;
-        const sentenceIndex = originalSentence.toLowerCase().indexOf(word.en.toLowerCase());
-        const sentence = sentenceIndex >= 0
-          ? originalSentence.slice(0, sentenceIndex) + "_____" + originalSentence.slice(sentenceIndex + word.en.length)
-          : originalSentence;
-        generated.push(
-          { type: "MULTIPLE_CHOICE", instruction: "معنی درست این واژه را انتخاب کن", prompt: word.en, audioText: word.en, options: faOptions, answer: word.fa, explanation: `\u00ab${word.en}\u00bb یعنی \u00ab${word.fa}\u00bb.` },
-          { type: "MULTIPLE_CHOICE", instruction: "معادل انگلیسی معنی فارسی را پیدا کن", prompt: word.fa, options: enOptions, answer: word.en, explanation: `معادل انگلیسی \u00ab${word.fa}\u00bb عبارت \u00ab${word.en}\u00bb است.` },
-          { type: "LISTENING_CHOICE", instruction: "به تلفظ گوش بده و واژه درست را انتخاب کن", prompt: "به تلفظ گوش بده", audioText: word.en, options: enOptions, answer: word.en, explanation: `صدای پخش‌شده مربوط به \u00ab${word.en}\u00bb است.` },
-          { type: "FILL_IN_BLANK", instruction: "جای خالی جمله را کامل کن", prompt: sentence, options: enOptions, answer: word.en, explanation: `جمله کامل: ${word.exEn || word.en}` }
-        );
+      if (lesson.exercises.length < 20) {
+        words.forEach((word) => {
+          const faOptions = [word.fa, ...allFa.filter((v) => v !== word.fa)].slice(0, 4);
+          const enOptions = [word.en, ...allEn.filter((v) => v !== word.en)].slice(0, 4);
+          const originalSentence = word.exEn || `We learned the word ${word.en} today.`;
+          const sentenceIndex = originalSentence.toLowerCase().indexOf(word.en.toLowerCase());
+          const sentence = sentenceIndex >= 0
+            ? originalSentence.slice(0, sentenceIndex) + "_____" + originalSentence.slice(sentenceIndex + word.en.length)
+            : originalSentence;
+          generated.push(
+            { type:"MULTIPLE_CHOICE", wordId:word.id, instruction:"معنی درست این واژه را انتخاب کن", prompt:word.en, emoji:getWordEmoji(word.en), audioText:word.en, options:faOptions, answer:word.fa, explanation:`«${word.en}» یعنی «${word.fa}».` },
+            { type:"MULTIPLE_CHOICE", wordId:word.id, instruction:"معادل انگلیسی معنی فارسی را پیدا کن", prompt:word.fa, options:enOptions, answer:word.en, explanation:`معادل انگلیسی «${word.fa}» عبارت «${word.en}» است.` },
+            { type:"LISTENING_CHOICE", wordId:word.id, instruction:"به تلفظ گوش بده و واژه درست را انتخاب کن", prompt:"به تلفظ گوش بده", emoji:"🎧", audioText:word.en, options:enOptions, answer:word.en, explanation:`صدای پخش‌شده مربوط به «${word.en}» است.` },
+            { type:"FILL_IN_BLANK", wordId:word.id, instruction:"جای خالی جمله را کامل کن", prompt:sentence, options:enOptions, answer:word.en, explanation:`جمله کامل: ${originalSentence}` }
+          );
+        });
+      }
+
+      // Visual vocabulary: a picture cue for every new word.
+      words.forEach((word) => {
+        generated.push({
+          type:"PICTURE_CHOICE", joghdExtra:true, wordId:word.id,
+          instruction:"به تصویر نگاه کن و واژه درست را انتخاب کن",
+          prompt:word.fa, emoji:getWordEmoji(word.en), options:[word.en,...allEn.filter((v)=>v!==word.en)].slice(0,4),
+          answer:word.en, explanation:`این تصویر به واژه ${word.en} اشاره می‌کند؛ یعنی ${word.fa}.`
+        });
       });
+
+      const matchWords = words.slice(0,6);
+      generated.push({
+        type:"WORD_MATCHING", joghdExtra:true, instruction:"هر واژه انگلیسی را به معنی فارسی درست وصل کن",
+        pairs:matchWords.map((w)=>[w.en,w.fa]), explanation:"آفرین! همه واژه‌ها را با معنی درستشان تطبیق دادی."
+      });
+
+      const first = words[0];
+      const second = words[Math.min(1,words.length-1)];
+      [first,second].forEach((word,idx)=>{
+        const sentence = word.exEn || `We learned the word ${word.en} today.`;
+        const bank = sentence.split(/\s+/).sort(()=>Math.random()-0.5);
+        generated.push({
+          type:idx===0?"TRANSLATION_BUILD":"SENTENCE_ORDER", joghdExtra:true, wordId:word.id,
+          instruction:idx===0?"جمله انگلیسی متناظر با معنی فارسی را بساز":"کلمات را به ترتیب درست بچین",
+          prompt:word.exFa || `واژه ${word.fa} را در یک جمله به‌کار ببر.`,
+          bank, answer:sentence, explanation:`جمله درست: ${sentence}`
+        });
+      });
+
+      const speakWord = words[Math.min(2,words.length-1)];
+      const targetSpeech = speakWord.exEn || `We learned the word ${speakWord.en} today.`;
+      generated.push({
+        type:"PRONUNCIATION_SPEAK", joghdExtra:true, wordId:speakWord.id,
+        instruction:"جمله انگلیسی را با صدای بلند بخوان",
+        prompt:targetSpeech, targetSpeech, answer:targetSpeech, emoji:"🎤",
+        explanation:"تلفظت را با جمله نمونه مقایسه کن و دوباره با دقت تکرار کن."
+      });
+
+      const storyWord = words[Math.min(3,words.length-1)];
+      const story = `Today, Mina learned the word “${storyWord.en}”. She repeated it, listened carefully, and used it in a sentence. Her teacher smiled and encouraged her to practise again tomorrow.`;
+      generated.push({
+        type:"STORY_COMPREHENSION", joghdExtra:true, wordId:storyWord.id,
+        instruction:"داستان کوتاه را بخوان یا گوش بده و به پرسش پاسخ بده",
+        prompt:story, audioText:story, emoji:"📖",
+        options:[storyWord.fa,...allFa.filter((v)=>v!==storyWord.fa)].slice(0,4),
+        answer:storyWord.fa, explanation:`واژه کلیدی داستان “${storyWord.en}” به معنی «${storyWord.fa}» است.`
+      });
+
+      const grammar = grammarByLevel[unit.level] || grammarByLevel.A0;
+      generated.push({
+        type:"GRAMMAR_CHOICE", joghdExtra:true, instruction:"نکته گرامری این سطح را تمرین کن",
+        prompt:grammar.prompt, options:grammar.options, answer:grammar.answer,
+        grammarTip:grammar.tip, explanation:`پاسخ درست: ${grammar.answer}. ${grammar.tip}`
+      });
+
+      const conversation = conversationByLevel[unit.level] || conversationByLevel.A0;
+      generated.push({
+        type:"CONVERSATION", joghdExtra:true, instruction:"در این مکالمه کدام پاسخ طبیعی‌تر است؟",
+        prompt:conversation[0], options:conversation[2], answer:conversation[1],
+        emoji:"💬", audioText:conversation[0].replace("A:","").replace("B:",""),
+        explanation:`پاسخ مناسب: ${conversation[1]}`
+      });
+
       lesson.exercises.push(...generated);
       lesson.minutes = Math.max(lesson.minutes || 4, Math.ceil(lesson.exercises.length * 0.45));
     }));
@@ -559,6 +666,7 @@ if (Capacitor.isNativePlatform()) {
     return {
       onboardingCompleted: false,
       nickname: "",
+      learningPurpose: "conversation",
       levelExamPassed: false,
       levelExamsPassed: {},
       selectedLevel: "A0",
@@ -691,6 +799,7 @@ if (Capacitor.isNativePlatform()) {
   let tempLevel = "A0";
   let tempGoal = 10;
   let tempName = "";
+  let tempPurpose = "conversation";
   let activeExam = false;
   let examLevel = "A0";
   let promotionLevel = null;
@@ -1057,7 +1166,8 @@ if (Capacitor.isNativePlatform()) {
                         (w) => `
                         <div class="joghd-card" style="padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
                           <div>
-                            <div class="ltr-box" style="font-weight:700;font-size:17px;">${w.en}</div>
+                            <div style="font-size:26px;margin-bottom:4px;">${getWordEmoji(w.en)}</div>
+            <div class="ltr-box" style="font-weight:700;font-size:17px;">${w.en}</div>
                             <div style="font-size:13.5px;">معنی: <strong>${w.fa}</strong> (${w.phonetic})</div>
                             <div style="font-size:12.5px;color:var(--forest);">مثال: ${w.exFa}</div>
                           </div>
@@ -1427,7 +1537,13 @@ if (Capacitor.isNativePlatform()) {
       return builtTokens.join(" ").trim() === ex.answer.trim();
     }
     if (ex.type === "PRONUNCIATION_SPEAK") {
-      return speechOutput.trim().length > 0;
+      const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\\s+/g, " ").trim();
+      const target = normalize(ex.targetSpeech || ex.answer);
+      const spoken = normalize(speechOutput);
+      if (!target || !spoken) return false;
+      const targetWords = target.split(" ");
+      const matched = targetWords.filter((word) => spoken.split(" ").includes(word)).length;
+      return spoken === target || matched / Math.max(1, targetWords.length) >= 0.65;
     }
     return selectedOption === ex.answer;
   }
@@ -1460,7 +1576,9 @@ if (Capacitor.isNativePlatform()) {
           ...w,
           favorite: false,
           wrongCount: 0,
-          nextReview: Date.now() + 12 * 3600 * 1000
+          nextReview: Date.now() + 12 * 3600 * 1000,
+          wrongCount: 0,
+          reviewStage: 0
         });
       }
     });
@@ -1818,10 +1936,22 @@ if (Capacitor.isNativePlatform()) {
         const ok = evaluateCurrentExercise(ex);
         checkedAnswer = true;
         lastAnswerCorrect = ok;
+        const reviewWord = ex.wordId ? state.vocabulary.find((word) => word.id === ex.wordId) : null;
         if (ok) {
           correctCount += 1;
+          if (reviewWord) {
+            reviewWord.wrongCount = 0;
+            reviewWord.reviewStage = Math.min(4, Number(reviewWord.reviewStage || 0) + 1);
+            const intervals = [1, 3, 7, 14];
+            reviewWord.nextReview = Date.now() + intervals[reviewWord.reviewStage - 1] * 24 * 60 * 60 * 1000;
+          }
           triggerHaptic();
         } else {
+          if (reviewWord) {
+            reviewWord.wrongCount = Number(reviewWord.wrongCount || 0) + 1;
+            reviewWord.reviewStage = 0;
+            reviewWord.nextReview = Date.now() + 60 * 60 * 1000;
+          }
           state.hearts = Math.max(0, state.hearts - 1);
           if (!state.lastHeartLostAt) state.lastHeartLostAt = Date.now();
           triggerHaptic();
