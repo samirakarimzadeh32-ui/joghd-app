@@ -1355,41 +1355,41 @@ if (Capacitor.isNativePlatform()) {
 
   function renderReviewPractice() {
     if (reviewPracticeFinished) {
-      return \`
-        \${renderTopStatusBar()}
+      return `
+        ${renderTopStatusBar()}
         <div class="main-content" style="text-align:center;">
           <div class="joghd-card">
             <img src="./icon.png" alt="جغد" style="width:112px;height:112px;object-fit:contain;border-radius:24px;" />
             <h2>مرور امروز تمام شد!</h2>
-            <p style="font-size:20px;color:var(--emerald);font-weight:800;">\${reviewPracticeCorrect} از \${reviewPracticeQuestions.length} پاسخ درست</p>
+            <p style="font-size:20px;color:var(--emerald);font-weight:800;">${reviewPracticeCorrect} از ${reviewPracticeQuestions.length} پاسخ درست</p>
             <p style="color:var(--muted-text);line-height:1.7;">واژه‌هایی که سخت‌تر بودند زودتر دوباره برای مرور برمی‌گردند.</p>
             <button class="btn-primary-3d" id="btn-close-review-practice">بازگشت به مرور واژگان</button>
           </div>
         </div>
-        \${renderBottomNav()}
-      \`;
+        ${renderBottomNav()}
+      `;
     }
     const q = reviewPracticeQuestions[reviewPracticeIndex];
     if (!q) return "";
-    return \`
-      \${renderTopStatusBar()}
+    return `
+      ${renderTopStatusBar()}
       <div class="main-content">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong>مرور هوشمند واژگان</strong>
-          <span>\${reviewPracticeIndex+1} از \${reviewPracticeQuestions.length}</span>
+          <span>${reviewPracticeIndex+1} از ${reviewPracticeQuestions.length}</span>
         </div>
-        <div class="progress-track"><div class="progress-fill" style="width:\${((reviewPracticeIndex+1)/reviewPracticeQuestions.length)*100}%"></div></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${((reviewPracticeIndex+1)/reviewPracticeQuestions.length)*100}%"></div></div>
         <div class="joghd-card" style="text-align:center;">
           <div style="font-size:12px;color:var(--muted-text);">معنی این واژه چیست؟</div>
-          <div class="ltr-box" style="font-size:26px;font-weight:800;margin:12px 0;">\${escapeHtml(q.prompt)}</div>
-          <button class="chip-btn" data-speak="\${escapeHtml(q.prompt)}">🔊 شنیدن تلفظ</button>
+          <div class="ltr-box" style="font-size:26px;font-weight:800;margin:12px 0;">${escapeHtml(q.prompt)}</div>
+          <button class="chip-btn" data-speak="${escapeHtml(q.prompt)}">🔊 شنیدن تلفظ</button>
         </div>
-        \${q.options.map((option)=>\`<button class="option-btn \${reviewPracticeSelected===option?"selected":""}" data-review-option="\${escapeHtml(option)}" \${reviewPracticeChecked?"disabled":""}>\${escapeHtml(option)}</button>\`).join("")}
-        \${reviewPracticeChecked?\`<div class="joghd-card" style="background:\${reviewPracticeSelected===q.answer?"var(--mint)":"rgba(224,82,82,.12)"};">\${reviewPracticeSelected===q.answer?"آفرین، درست بود!":\`پاسخ درست: \${escapeHtml(q.answer)}\`}</div>\`:""}
-        <button class="btn-primary-3d" id="\${reviewPracticeChecked?"btn-review-next":"btn-review-check"}" \${!reviewPracticeChecked&&!reviewPracticeSelected?"disabled":""}>\${reviewPracticeChecked?(reviewPracticeIndex===reviewPracticeQuestions.length-1?"دیدن نتیجه":"واژه بعدی"):"بررسی پاسخ"}</button>
+        ${q.options.map((option)=>`<button class="option-btn ${reviewPracticeSelected===option?"selected":""}" data-review-option="${escapeHtml(option)}" ${reviewPracticeChecked?"disabled":""}>${escapeHtml(option)}</button>`).join("")}
+        ${reviewPracticeChecked?`<div class="joghd-card" style="background:${reviewPracticeSelected===q.answer?"var(--mint)":"rgba(224,82,82,.12)"};">${reviewPracticeSelected===q.answer?"آفرین، درست بود!":`پاسخ درست: ${escapeHtml(q.answer)}`}</div>`:""}
+        <button class="btn-primary-3d" id="${reviewPracticeChecked?"btn-review-next":"btn-review-check"}" ${!reviewPracticeChecked&&!reviewPracticeSelected?"disabled":""}>${reviewPracticeChecked?(reviewPracticeIndex===reviewPracticeQuestions.length-1?"دیدن نتیجه":"واژه بعدی"):"بررسی پاسخ"}</button>
       </div>
-      \${renderBottomNav()}
-    \`;
+      ${renderBottomNav()}
+    `;
   }
 
   function renderReview() {
