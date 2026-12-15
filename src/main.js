@@ -393,6 +393,33 @@ if (Capacitor.isNativePlatform()) {
     }
   ];
 
+  function expandLessonPractice() {
+    CURRICULUM_UNITS.forEach((unit) => unit.lessons.forEach((lesson) => {
+      const words = lesson.newWords || [];
+      if (!words.length || lesson.exercises.length >= 20) return;
+      const generated = [];
+      const allFa = words.map((w) => w.fa);
+      const allEn = words.map((w) => w.en);
+      words.forEach((word, index) => {
+        const faOptions = [word.fa, ...allFa.filter((v) => v !== word.fa)].slice(0, 4);
+        const enOptions = [word.en, ...allEn.filter((v) => v !== word.en)].slice(0, 4);
+        const sentence = word.exEn && word.exEn.toLowerCase().includes(word.en.toLowerCase())
+          ? word.exEn.replace(new RegExp(word.en.replace(/[.*+?^${}()|[\]\\]/g, "\\  function getAllLessonsFlat() {"), "i"), "_____")
+          : word.exEn || word.en;
+        generated.push(
+          { type: "MULTIPLE_CHOICE", instruction: "معنی درست این واژه را انتخاب کن", prompt: word.en, audioText: word.en, options: faOptions, answer: word.fa, explanation: `\u00ab${word.en}\u00bb یعنی \u00ab${word.fa}\u00bb.` },
+          { type: "MULTIPLE_CHOICE", instruction: "معادل انگلیسی معنی فارسی را پیدا کن", prompt: word.fa, options: enOptions, answer: word.en, explanation: `معادل انگلیسی \u00ab${word.fa}\u00bb عبارت \u00ab${word.en}\u00bb است.` },
+          { type: "LISTENING_CHOICE", instruction: "به تلفظ گوش بده و واژه درست را انتخاب کن", prompt: "به تلفظ گوش بده", audioText: word.en, options: enOptions, answer: word.en, explanation: `صدای پخش‌شده مربوط به \u00ab${word.en}\u00bb است.` },
+          { type: "FILL_IN_BLANK", instruction: "جای خالی جمله را کامل کن", prompt: sentence, options: enOptions, answer: word.en, explanation: `جمله کامل: ${word.exEn || word.en}` }
+        );
+      });
+      lesson.exercises.push(...generated);
+      lesson.minutes = Math.max(lesson.minutes || 4, Math.ceil(lesson.exercises.length * 0.45));
+    }));
+  }
+
+  expandLessonPractice();
+
   function getAllLessonsFlat() {
     return CURRICULUM_UNITS.flatMap((u) => u.lessons);
   }
@@ -432,7 +459,8 @@ if (Capacitor.isNativePlatform()) {
 
     return {
       onboardingCompleted: false,
-      nickname: "زبان‌آموز جغد",
+      nickname: "",
+      levelExamPassed: false,
       selectedLevel: "A0",
       dailyGoalMinutes: 10,
       xp: 0,
@@ -561,6 +589,16 @@ if (Capacitor.isNativePlatform()) {
   let onboardingStep = 1;
   let tempLevel = "A0";
   let tempGoal = 10;
+  let tempName = "";
+  let activeExam = false;
+  let examQuestions = [];
+  let examIndex = 0;
+  let examCorrect = 0;
+  let examSelected = null;
+  let examChecked = false;
+  let examLastCorrect = false;
+  let examResult = null;
+  let promotionResult = false;
 
   let activeLessonId = null;
   let lessonPhase = "intro";
@@ -715,23 +753,30 @@ if (Capacitor.isNativePlatform()) {
             .join("")}
         </div>
       `;
+    } else if (onboardingStep === 6) {
+      bodyHtml = `
+        ${owlSvg("WELCOME", 110)}
+        <h2 style="margin:12px 0;">دوست داری چی صدات کنیم؟</h2>
+        <p style="color:var(--muted-text);font-size:13px;">اسمت را وارد کن تا جغد با اسم خودت تشویقت کند.</p>
+        <input id="input-onboarding-name" type="text" maxlength="32" value="${escapeHtml(tempName)}" placeholder="مثلاً سارا" style="width:100%;padding:14px;border:2px solid var(--emerald);border-radius:14px;font:inherit;text-align:center;background:white;" />
+      `;
     } else {
       bodyHtml = `
-        ${owlSvg("WELCOME", 150)}
+        ${owlSvg("WELCOME", 130)}
         <h2 style="margin:16px 0 10px;font-size:23px;">آماده‌ای انگلیسی رو شروع کنیم؟</h2>
-        <p style="color:var(--muted-text);line-height:1.7;">سطح انتخابی: <strong>${tempLevel}</strong> • هدف روزانه: <strong>${tempGoal} دقیقه</strong></p>
+        <p style="color:var(--muted-text);line-height:1.7;">${tempName ? `سلام ${escapeHtml(tempName)}!` : "زبان‌آموز عزیز"} سطح انتخابی: <strong>${tempLevel}</strong> • هدف روزانه: <strong>${tempGoal} دقیقه</strong></p>
       `;
     }
 
-    const ctaText = onboardingStep === 1 ? "شروع کنیم" : onboardingStep === 6 ? "بزن بریم!" : "ادامه";
+    const ctaText = onboardingStep === 1 ? "شروع کنیم" : onboardingStep === 7 ? "بزن بریم!" : "ادامه";
 
     return `
       <div class="joghd-phone-frame" style="padding:22px;justify-content:space-between;">
         <div>
           <div class="progress-track">
-            <div class="progress-fill" style="width:${(onboardingStep / 6) * 100}%"></div>
+            <div class="progress-fill" style="width:${(onboardingStep / 7) * 100}%"></div>
           </div>
-          <div style="font-size:12px;color:var(--muted-text);margin-top:6px;">مرحله ${onboardingStep} از ۶</div>
+          <div style="font-size:12px;color:var(--muted-text);margin-top:6px;">مرحله ${onboardingStep} از ۷</div>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 0;">
           ${bodyHtml}
@@ -1380,6 +1425,80 @@ if (Capacitor.isNativePlatform()) {
     }
   }
 
+  function startLevelExam() {
+    const words = getSelectedLessons("A0").flatMap((lesson) => lesson.newWords || []);
+    examQuestions = Array.from({ length: 20 }, (_, index) => {
+      const word = words[index % words.length];
+      const reverse = index % 2 === 1;
+      const pool = reverse ? words.map((w) => w.en) : words.map((w) => w.fa);
+      const answer = reverse ? word.en : word.fa;
+      const distractors = pool.filter((value) => value !== answer);
+      const options = [answer, ...distractors.slice((index * 3) % Math.max(1, distractors.length), (index * 3) % Math.max(1, distractors.length) + 3)];
+      while (options.length < 4) options.push(pool[(options.length + index) % pool.length]);
+      return {
+        prompt: reverse ? word.fa : word.en,
+        options: [...new Set(options)].slice(0, 4),
+        answer,
+        instruction: reverse ? "معادل انگلیسی این عبارت کدام است؟" : "معنی فارسی این واژه چیست؟"
+      };
+    });
+    examIndex = 0;
+    examCorrect = 0;
+    examSelected = null;
+    examChecked = false;
+    examLastCorrect = false;
+    examResult = null;
+    activeExam = true;
+  }
+
+  function renderLevelExam() {
+    const q = examQuestions[examIndex];
+    if (!q) return "";
+    return `
+      <div class="joghd-phone-frame" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <strong>آزمون ورود به سطح متوسط</strong>
+          <span>سؤال ${examIndex + 1} از ۲۰</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:20px;"><div class="progress-fill" style="width:${((examIndex + 1) / 20) * 100}%"></div></div>
+        <div class="joghd-card" style="text-align:center;margin-bottom:16px;">
+          <div style="font-size:13px;color:var(--muted-text);margin-bottom:10px;">${q.instruction}</div>
+          <div class="${/^[A-Za-z]/.test(q.prompt) ? "ltr-box" : ""}" style="font-size:25px;font-weight:800;">${escapeHtml(q.prompt)}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${q.options.map((option) => `<button class="option-btn ${/^[A-Za-z]/.test(option) ? "ltr-box" : ""} ${examSelected === option ? "selected" : ""}" data-exam-option="${escapeHtml(option)}" ${examChecked ? "disabled" : ""}>${escapeHtml(option)}</button>`).join("")}
+        </div>
+        ${examChecked ? `<div class="joghd-card" style="margin-top:14px;background:${examLastCorrect ? "var(--mint)" : "rgba(224,82,82,.12)"};">${examLastCorrect ? "آفرین، درست بود!" : `پاسخ درست: ${escapeHtml(q.answer)}`}</div>` : ""}
+        <button class="btn-primary-3d" id="${examChecked ? "btn-exam-next" : "btn-exam-check"}" style="margin-top:20px;" ${!examChecked && !examSelected ? "disabled" : ""}>${examChecked ? (examIndex === 19 ? "دیدن نتیجه آزمون" : "سؤال بعدی") : "ثبت پاسخ"}</button>
+      </div>
+    `;
+  }
+
+  function renderExamResult() {
+    const passed = examResult.passed;
+    return `
+      <div class="joghd-phone-frame" style="padding:24px;justify-content:center;align-items:center;text-align:center;">
+        ${owlSvg(passed ? "WELCOME" : "BOOK", 145)}
+        <h1 style="font-size:25px;">${passed ? "آفرین، قهرمان جغد!" : "یک بار دیگر تلاش کن!"}</h1>
+        <p style="font-size:18px;color:var(--emerald);font-weight:800;">${examResult.score} از ۲۰ پاسخ درست</p>
+        <p style="line-height:1.8;color:var(--muted-text);">${passed ? "تو با موفقیت آزمون را پشت سر گذاشتی. از امروز وارد سطح متوسط می‌شوی؛ مسیر تازه‌ای از واژه‌ها، جمله‌سازی و مکالمه در انتظارت است!" : "برای ورود به سطح متوسط باید حداقل ۱۶ پاسخ درست داشته باشی. درس‌هایت محفوظ است؛ کمی مرور کن و دوباره امتحان بده."}</p>
+        <button class="btn-primary-3d" id="btn-exam-result-action">${passed ? "شروع سطح متوسط" : "تلاش دوباره در آزمون"}</button>
+      </div>
+    `;
+  }
+
+  function renderPromotion() {
+    return `
+      <div class="joghd-phone-frame" style="padding:24px;justify-content:center;align-items:center;text-align:center;">
+        ${owlSvg("WELCOME", 155)}
+        <div style="color:var(--emerald);font-weight:800;">تبریک ${escapeHtml(state.nickname)}! 🎉</div>
+        <h1 style="font-size:26px;">به سطح متوسط رسیدی!</h1>
+        <p style="line-height:1.8;color:var(--muted-text);">تو با پشتکار تمام تمرین‌های مبتدی را انجام دادی و آزمون ۲۰ سؤالی را با موفقیت گذراندی. حالا ماجراجویی تازه‌ات در سطح A2 شروع می‌شود.</p>
+        <button class="btn-primary-3d" id="btn-start-medium">شروع یادگیری سطح متوسط</button>
+      </div>
+    `;
+  }
+
   function renderApp() {
     const root = document.getElementById("app");
     if (!root) return;
@@ -1387,6 +1506,12 @@ if (Capacitor.isNativePlatform()) {
     let content = "";
     if (!state.onboardingCompleted) {
       content = renderOnboarding();
+    } else if (promotionResult) {
+      content = renderPromotion();
+    } else if (examResult) {
+      content = renderExamResult();
+    } else if (activeExam) {
+      content = renderLevelExam();
     } else if (activeLessonId) {
       content = renderLesson();
     } else if (activeTab === "home") {
@@ -1418,13 +1543,22 @@ if (Capacitor.isNativePlatform()) {
     const nextOnb = document.getElementById("btn-onboarding-next");
     if (nextOnb) {
       nextOnb.addEventListener("click", () => {
-        if (onboardingStep < 6) {
+        if (onboardingStep === 6) {
+          const nameInput = document.getElementById("input-onboarding-name");
+          tempName = (nameInput?.value || tempName).trim();
+          if (!tempName) {
+            showToast("لطفاً اسمت را وارد کن تا پروفایلت کامل شود.");
+            return;
+          }
+        }
+        if (onboardingStep < 7) {
           onboardingStep += 1;
           renderApp();
         } else {
           state.onboardingCompleted = true;
           state.selectedLevel = tempLevel;
           state.dailyGoalMinutes = tempGoal;
+          state.nickname = tempName.trim() || "زبان‌آموز جغد";
           unlockSelectedStartingLesson(tempLevel);
           persistState();
           renderApp();
@@ -1616,9 +1750,73 @@ if (Capacitor.isNativePlatform()) {
           finalizeLessonProgress(lesson, accuracy, correctCount);
         }
         activeLessonId = null;
+        const beginnerLessons = getSelectedLessons("A0");
+        const beginnerComplete = beginnerLessons.length > 0 && beginnerLessons.every((item) => state.lessonProgress[item.id]?.completed);
+        if (state.selectedLevel === "A0" && beginnerComplete && !state.levelExamPassed) {
+          startLevelExam();
+        }
         renderApp();
       });
     }
+
+    document.querySelectorAll("[data-exam-option]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!examChecked) {
+          examSelected = button.getAttribute("data-exam-option");
+          renderApp();
+        }
+      });
+    });
+
+    const examCheck = document.getElementById("btn-exam-check");
+    if (examCheck) examCheck.addEventListener("click", () => {
+      const question = examQuestions[examIndex];
+      if (!question || !examSelected) return;
+      examLastCorrect = examSelected === question.answer;
+      if (examLastCorrect) examCorrect += 1;
+      examChecked = true;
+      renderApp();
+    });
+
+    const examNext = document.getElementById("btn-exam-next");
+    if (examNext) examNext.addEventListener("click", () => {
+      if (examIndex < 19) {
+        examIndex += 1;
+        examSelected = null;
+        examChecked = false;
+        examLastCorrect = false;
+      } else {
+        const passed = examCorrect >= 16;
+        activeExam = false;
+        examResult = { passed, score: examCorrect };
+        if (passed) {
+          state.levelExamPassed = true;
+          state.selectedLevel = "A2";
+          unlockSelectedStartingLesson("A2");
+          persistState();
+        }
+      }
+      renderApp();
+    });
+
+    const examResultAction = document.getElementById("btn-exam-result-action");
+    if (examResultAction) examResultAction.addEventListener("click", () => {
+      if (examResult?.passed) {
+        examResult = null;
+        promotionResult = true;
+      } else {
+        examResult = null;
+        startLevelExam();
+      }
+      renderApp();
+    });
+
+    const startMedium = document.getElementById("btn-start-medium");
+    if (startMedium) startMedium.addEventListener("click", () => {
+      promotionResult = false;
+      activeTab = "home";
+      renderApp();
+    });
 
     const btnRefill = document.getElementById("btn-refill-hearts");
     if (btnRefill) {
