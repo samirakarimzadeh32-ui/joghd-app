@@ -33,6 +33,7 @@ html, body {
 
 .app-shell-wrapper {
   display: flex;
+  flex-direction: column;
   justify-content: stretch;
   align-items: stretch;
   width: 100%;
@@ -386,4 +387,29 @@ html, body, #app {
 .main-content, .joghd-card, .forest-hero-card {
   min-width: 0;
   max-width: 100%;
+}
+
+
+/* Android WebView: render each app section vertically at the full viewport width. */
+#app.app-shell-wrapper {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+#app > .status-header,
+#app > .main-content,
+#app > .joghd-phone-frame {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+#app > .main-content {
+  flex: 1 1 auto;
+}
+#app .joghd-card,
+#app .forest-hero-card,
+#app .lesson-node {
+  width: 100%;
+  min-width: 0;
 }
