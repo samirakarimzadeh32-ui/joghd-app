@@ -768,6 +768,19 @@ if (Capacitor.isNativePlatform()) {
     return positions[key] || "";
   }
 
+  function buildLessonStory(level, topic, word) {
+    const stories = {
+      A0: "Mina sees “" + word + "”. She says the word aloud and smiles.\n\nWhat does “" + word + "” mean?",
+      A1: "Mina is learning about " + topic + ". She writes “" + word + "” in her notebook and practises it with a friend.\n\nWhat does “" + word + "” mean?",
+      A2: "During a conversation about " + topic + ", Mina uses “" + word + "”. Her friend asks what it means, so Mina explains it.\n\nWhat does “" + word + "” mean?",
+      B1: "While preparing a short talk about " + topic + ", Mina chooses “" + word + "” to express her point clearly and supports it with an example.\n\nWhat does “" + word + "” mean?",
+      B2: "In a discussion about " + topic + ", Mina uses “" + word + "” precisely. The choice helps her distinguish her argument from a less accurate interpretation.\n\nWhat does “" + word + "” mean?",
+      C1: "In her analysis of " + topic + ", Mina examines the implications of “" + word + "” and explains how its register shapes the reader’s interpretation.\n\nWhat does “" + word + "” mean?",
+      C2: "While scrutinising a complex argument about " + topic + ", Mina considers the semantic force of “" + word + "” and how its contextual nuance qualifies the author’s claim.\n\nWhat does “" + word + "” mean?"
+    };
+    return stories[level] || stories.A0;
+  }
+
   function expandLessonPractice() {
     const grammarByLevel = {"A0":[{"prompt":"I ___ ready.","answer":"am","options":["am","is","are","be"],"tip":"برای فاعل I از am استفاده می‌کنیم."},{"prompt":"This ___ a book.","answer":"is","options":["is","are","am","be"],"tip":"برای یک چیز مفرد از This is استفاده می‌کنیم."},{"prompt":"They ___ my friends.","answer":"are","options":["am","is","are","be"],"tip":"برای ضمیر جمع They از are استفاده می‌شود."},{"prompt":"I have ___ apple.","answer":"an","options":["a","an","the","is"],"tip":"پیش از صدای واکه در اسم مفرد از an استفاده می‌کنیم."},{"prompt":"One cat, two ___.","answer":"cats","options":["cat","cats","cates","cat's"],"tip":"برای جمع بستن بیشتر اسم‌های ساده به آن‌ها s اضافه می‌کنیم."},{"prompt":"The ball is ___ the box.","answer":"in","options":["in","are","am","to"],"tip":"حرف اضافه in به معنی داخل است."}],"A1":[{"prompt":"She ___ to work every day.","answer":"goes","options":["goes","go","going","went"],"tip":"در حال ساده برای he / she / it معمولاً به فعل s یا es اضافه می‌شود."},{"prompt":"They ___ watching TV now.","answer":"are","options":["is","am","are","be"],"tip":"حال استمراری با am / is / are و فعل ing ساخته می‌شود."},{"prompt":"___ you like coffee?","answer":"Do","options":["Do","Does","Are","Is"],"tip":"برای سؤال حال ساده با you از Do استفاده می‌کنیم."},{"prompt":"There ___ some milk in the fridge.","answer":"is","options":["is","are","be","am"],"tip":"Milk غیرقابل‌شمارش است؛ بنابراین There is به کار می‌رود."},{"prompt":"This bag is ___ than that one.","answer":"cheaper","options":["cheap","cheaper","cheapest","more cheap"],"tip":"برای مقایسه دو چیز از صفت تفضیلی استفاده می‌کنیم."},{"prompt":"I ___ swim, but I can't dive.","answer":"can","options":["can","must to","am","does"],"tip":"بعد از can فعل به شکل ساده می‌آید."}],"A2":[{"prompt":"We ___ to Paris last year.","answer":"went","options":["go","went","have gone","going"],"tip":"برای زمان مشخص و تمام‌شده در گذشته از گذشته ساده استفاده می‌کنیم."},{"prompt":"I was cooking when he ___.","answer":"arrived","options":["arrives","arrived","was arrive","has arrived"],"tip":"عمل کوتاه گذشته ساده می‌تواند عمل در حال انجام را قطع کند."},{"prompt":"Have you ever ___ sushi?","answer":"tried","options":["try","tried","trying","tries"],"tip":"حال کامل با have / has و قسمت سوم فعل ساخته می‌شود."},{"prompt":"I have lived here ___ 2020.","answer":"since","options":["since","for","during","from"],"tip":"برای نقطه شروع زمان از since و برای مدت از for استفاده می‌کنیم."},{"prompt":"If it rains, we ___ at home.","answer":"will stay","options":["stay","stayed","will stay","would stayed"],"tip":"شرطی نوع اول: If + حال ساده، will + فعل ساده."},{"prompt":"The room is ___ small to fit us.","answer":"too","options":["too","enough","very much","so that"],"tip":"ساختار too + صفت برای بیان بیش از حد بودن به کار می‌رود."}],"B1":[{"prompt":"I ___ this film before.","answer":"have seen","options":["saw","have seen","am seeing","see"],"tip":"برای تجربه تا زمان حال از حال کامل استفاده می‌کنیم."},{"prompt":"If I ___ more time, I'd travel.","answer":"had","options":["have","had","will have","having"],"tip":"شرطی نوع دوم: If + گذشته ساده، would + فعل."},{"prompt":"She said she ___ tired.","answer":"was","options":["is","was","has","will"],"tip":"در نقل‌قول غیرمستقیم معمولاً زمان فعل یک مرحله به گذشته برمی‌گردد."},{"prompt":"The bridge ___ in 1990.","answer":"was built","options":["built","was built","has build","is building"],"tip":"مجهول گذشته با was / were و قسمت سوم فعل ساخته می‌شود."},{"prompt":"You ___ have told me earlier.","answer":"should","options":["should","can","might to","mustn't"],"tip":"should have + قسمت سوم فعل برای پشیمانی یا انتقاد درباره گذشته است."},{"prompt":"By the time we arrived, they ___ left.","answer":"had","options":["have","had","were","are"],"tip":"گذشته کامل برای عملی است که پیش از عمل دیگری در گذشته رخ داده است."}],"B2":[{"prompt":"Had I known, I ___ differently.","answer":"would have acted","options":["would act","would have acted","will act","acted"],"tip":"در شرطی سوم وارونه، نتیجه با would have + قسمت سوم فعل می‌آید."},{"prompt":"Rarely ___ such dedication.","answer":"have I seen","options":["I have seen","have I seen","I saw","did I saw"],"tip":"پس از قید منفی در ابتدای جمله، وارونگی فعل کمکی و فاعل رخ می‌دهد."},{"prompt":"The proposal is believed ___ effective.","answer":"to be","options":["being","to be","be","been"],"tip":"در ساختار مجهول گزارشی از be believed + to-infinitive استفاده می‌شود."},{"prompt":"I wish I ___ more time.","answer":"had","options":["have","had","will have","would have had"],"tip":"پس از wish برای وضعیت خلاف واقع در زمان حال از گذشته ساده استفاده می‌شود."},{"prompt":"Not only ___ late, but he also forgot the documents.","answer":"did he arrive","options":["he arrived","did he arrive","arrived he","he did arrived"],"tip":"پس از Not only در ابتدای جمله، فعل کمکی پیش از فاعل می‌آید."},{"prompt":"It is essential that he ___ present.","answer":"be","options":["is","was","be","being"],"tip":"در ساختار رسمی subjunctive پس از essential that از شکل ساده فعل استفاده می‌شود."}],"C1":[{"prompt":"Were the plan to fail, we ___ revise it.","answer":"would","options":["will","would","can","have"],"tip":"در شرطی رسمی وارونه، Were ... to با would در جمله نتیجه می‌آید."},{"prompt":"The report, ___ last week, has now been published.","answer":"completed","options":["completing","completed","was complete","to complete"],"tip":"عبارت وصفی کوتاه‌شده با قسمت سوم فعل می‌تواند معنی مجهول بدهد."},{"prompt":"Not until the data arrived ___ the team realize the error.","answer":"did","options":["the team did","did","has","was"],"tip":"پس از Not until در ابتدای جمله، در جمله اصلی وارونگی رخ می‌دهد."},{"prompt":"It is vital that she ___ informed immediately.","answer":"be","options":["is","was","be","being"],"tip":"پس از vital that در کاربرد رسمی از وجه التزامی استفاده می‌شود."},{"prompt":"The findings ___ suggest a broader pattern, although evidence is limited.","answer":"may","options":["must to","may","should to","are"],"tip":"افعال وجهی میزان قطعیت و احتیاط علمی را نشان می‌دهند."},{"prompt":"The issue requires further ___.","answer":"investigation","options":["investigate","investigating it","investigation","investigated"],"tip":"در این ساختار پس از further به اسم investigation نیاز داریم."}],"C2":[{"prompt":"Little ___ the consequences of the decision.","answer":"did they anticipate","options":["they anticipated","did they anticipate","they did anticipated","have they anticipate"],"tip":"Little در ابتدای جمله معنای منفی دارد و وارونگی کمکی می‌طلبد."},{"prompt":"Had it not been for your help, we ___ failed.","answer":"would have","options":["will have","would have","had","would"],"tip":"این ساختار شرطی سوم وارونه، نتیجه خلاف واقع در گذشته را بیان می‌کند."},{"prompt":"The claim, ___ plausible, remains unsubstantiated.","answer":"though","options":["despite","though","whereas of","nevertheless"],"tip":"though می‌تواند بند امتیازی را به جمله متصل کند."},{"prompt":"So intricate ___ the argument that only specialists could follow it.","answer":"was","options":["is it","was","it was","has"],"tip":"پس از So + صفت در ابتدای جمله، فعل کمکی پیش از فاعل می‌آید."},{"prompt":"What the author ___ is a tension between freedom and duty.","answer":"implies","options":["imply","implies","implying","is imply"],"tip":"در بند اسمی What the author implies، فعل با author مفرد هماهنگ است."},{"prompt":"The evidence is far from ___.","answer":"conclusive","options":["conclusion","conclusively","conclusive","conclude"],"tip":"در این جمله پس از far from به صفت conclusive نیاز داریم."}]};
     const conversationByLevel = {
@@ -843,7 +856,7 @@ if (Capacitor.isNativePlatform()) {
       });
 
       const storyWord = words[Math.min(3,words.length-1)];
-      const story = `Today, Mina learned the word “${storyWord.en}”. She repeated it, listened carefully, and used it in a sentence. Her teacher smiled and encouraged her to practise again tomorrow.`;
+      const story = buildLessonStory(unit.level, lesson.titleFa, storyWord.en);
       generated.push({
         type:"STORY_COMPREHENSION", joghdExtra:true, wordId:storyWord.id,
         instruction:"داستان کوتاه را بخوان یا گوش بده و به پرسش پاسخ بده",
@@ -871,11 +884,23 @@ if (Capacitor.isNativePlatform()) {
       });
 
       const conversation = conversationByLevel[unit.level] || conversationByLevel.A0;
+      const topicAnswers = {
+        A0: "I am learning “" + first.en + "”.",
+        A1: "I use “" + first.en + "” in this situation.",
+        A2: "I would use “" + first.en + "” in this context.",
+        B1: "“" + first.en + "” expresses the idea clearly.",
+        B2: "The term “" + first.en + "” captures the point more precisely.",
+        C1: "The term “" + first.en + "” conveys a more nuanced meaning here.",
+        C2: "“" + first.en + "” is the most precise term in this context."
+      };
+      const topicAnswer = topicAnswers[unit.level] || topicAnswers.A0;
+      const topicPrompt = "A: Which expression could you use when discussing " + lesson.titleFa + "? B: ____";
+      const topicOptions = [topicAnswer, ...conversation[2].filter((option) => option !== topicAnswer)].slice(0, 4);
       generated.push({
-        type:"CONVERSATION", joghdExtra:true, instruction:"در این مکالمه کدام پاسخ طبیعی‌تر است؟",
-        prompt:conversation[0], options:conversation[2], answer:conversation[1],
-        emoji:"💬", audioText:conversation[0].replace("A:","").replace("B:",""),
-        explanation:`پاسخ مناسب: ${conversation[1]}`
+        type:"CONVERSATION", joghdExtra:true, instruction:"پاسخ طبیعی و متناسب با موضوع را انتخاب کن",
+        prompt:topicPrompt, options:topicOptions, answer:topicAnswer,
+        emoji:"💬", audioText:topicPrompt.replace("A:","").replace("B:",""),
+        explanation:"پاسخ مناسب: " + topicAnswer
       });
 
       lesson.exercises.push(...generated);
