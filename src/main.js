@@ -825,6 +825,13 @@ if (Capacitor.isNativePlatform()) {
   let checkedAnswer = false;
   let lastAnswerCorrect = false;
   let reviewTab = "all";
+  let reviewPracticeMode = false;
+  let reviewPracticeQuestions = [];
+  let reviewPracticeIndex = 0;
+  let reviewPracticeSelected = null;
+  let reviewPracticeChecked = false;
+  let reviewPracticeCorrect = 0;
+  let reviewPracticeFinished = false;
   let showResetConfirm = false;
   let backupPreviewText = "";
 
@@ -1346,7 +1353,47 @@ if (Capacitor.isNativePlatform()) {
     `;
   }
 
+  function renderReviewPractice() {
+    if (reviewPracticeFinished) {
+      return \`
+        \${renderTopStatusBar()}
+        <div class="main-content" style="text-align:center;">
+          <div class="joghd-card">
+            <img src="./icon.png" alt="جغد" style="width:112px;height:112px;object-fit:contain;border-radius:24px;" />
+            <h2>مرور امروز تمام شد!</h2>
+            <p style="font-size:20px;color:var(--emerald);font-weight:800;">\${reviewPracticeCorrect} از \${reviewPracticeQuestions.length} پاسخ درست</p>
+            <p style="color:var(--muted-text);line-height:1.7;">واژه‌هایی که سخت‌تر بودند زودتر دوباره برای مرور برمی‌گردند.</p>
+            <button class="btn-primary-3d" id="btn-close-review-practice">بازگشت به مرور واژگان</button>
+          </div>
+        </div>
+        \${renderBottomNav()}
+      \`;
+    }
+    const q = reviewPracticeQuestions[reviewPracticeIndex];
+    if (!q) return "";
+    return \`
+      \${renderTopStatusBar()}
+      <div class="main-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>مرور هوشمند واژگان</strong>
+          <span>\${reviewPracticeIndex+1} از \${reviewPracticeQuestions.length}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:\${((reviewPracticeIndex+1)/reviewPracticeQuestions.length)*100}%"></div></div>
+        <div class="joghd-card" style="text-align:center;">
+          <div style="font-size:12px;color:var(--muted-text);">معنی این واژه چیست؟</div>
+          <div class="ltr-box" style="font-size:26px;font-weight:800;margin:12px 0;">\${escapeHtml(q.prompt)}</div>
+          <button class="chip-btn" data-speak="\${escapeHtml(q.prompt)}">🔊 شنیدن تلفظ</button>
+        </div>
+        \${q.options.map((option)=>\`<button class="option-btn \${reviewPracticeSelected===option?"selected":""}" data-review-option="\${escapeHtml(option)}" \${reviewPracticeChecked?"disabled":""}>\${escapeHtml(option)}</button>\`).join("")}
+        \${reviewPracticeChecked?\`<div class="joghd-card" style="background:\${reviewPracticeSelected===q.answer?"var(--mint)":"rgba(224,82,82,.12)"};">\${reviewPracticeSelected===q.answer?"آفرین، درست بود!":\`پاسخ درست: \${escapeHtml(q.answer)}\`}</div>\`:""}
+        <button class="btn-primary-3d" id="\${reviewPracticeChecked?"btn-review-next":"btn-review-check"}" \${!reviewPracticeChecked&&!reviewPracticeSelected?"disabled":""}>\${reviewPracticeChecked?(reviewPracticeIndex===reviewPracticeQuestions.length-1?"دیدن نتیجه":"واژه بعدی"):"بررسی پاسخ"}</button>
+      </div>
+      \${renderBottomNav()}
+    \`;
+  }
+
   function renderReview() {
+    if (reviewPracticeMode) return renderReviewPractice();
     const now = Date.now();
     let list = state.vocabulary;
     if (reviewTab === "due") {
@@ -1363,6 +1410,8 @@ if (Capacitor.isNativePlatform()) {
         <button class="tab-btn ${reviewTab === "fav" ? "active" : ""}" data-rev-tab="fav">نشان‌شده‌ها</button>
       </div>
       <div class="main-content">
+        <button class="btn-primary-3d" id="btn-start-review-practice" style="margin-bottom:12px;">🧠 شروع مرور هوشمند</button>
+
         ${
           list.length === 0
             ? `
@@ -2114,6 +2163,80 @@ if (Capacitor.isNativePlatform()) {
         renderApp();
       });
     }
+
+    const startReviewPractice = document.getElementById("btn-start-review-practice");
+    if (startReviewPractice) startReviewPractice.addEventListener("click", () => {
+      const due = state.vocabulary.filter((w)=>(w.nextReview||0)<=Date.now()||(w.wrongCount||0)>0);
+      const pool = due.length ? due : state.vocabulary;
+      if (!pool.length) {
+        showToast("ابتدا چند درس را کامل کن تا واژه‌ای برای مرور داشته باشی.");
+        return;
+      }
+      reviewPracticeQuestions = [...pool].sort(()=>Math.random()-0.5).slice(0,10).map((word)=>{
+        const options = [...new Set([word.fa,...pool.map((w)=>w.fa).filter((v)=>v!==word.fa)])].sort(()=>Math.random()-0.5).slice(0,4);
+        if (!options.includes(word.fa)) options[0] = word.fa;
+        return { prompt:word.en, answer:word.fa, options, wordId:word.id };
+      });
+      reviewPracticeIndex = 0;
+      reviewPracticeSelected = null;
+      reviewPracticeChecked = false;
+      reviewPracticeCorrect = 0;
+      reviewPracticeFinished = false;
+      reviewPracticeMode = true;
+      renderApp();
+    });
+
+    document.querySelectorAll("[data-review-option]").forEach((button)=>{
+      button.addEventListener("click",()=>{
+        if (reviewPracticeChecked) return;
+        reviewPracticeSelected = button.getAttribute("data-review-option");
+        renderApp();
+      });
+    });
+
+    const reviewCheck = document.getElementById("btn-review-check");
+    if (reviewCheck) reviewCheck.addEventListener("click",()=>{
+      const q = reviewPracticeQuestions[reviewPracticeIndex];
+      if (!q || !reviewPracticeSelected) return;
+      reviewPracticeChecked = true;
+      const word = state.vocabulary.find((w)=>w.id===q.wordId);
+      if (reviewPracticeSelected===q.answer) {
+        reviewPracticeCorrect += 1;
+        if (word) {
+          word.wrongCount = 0;
+          word.reviewStage = Math.min(4,Number(word.reviewStage||0)+1);
+          const intervals=[1,3,7,14];
+          word.nextReview=Date.now()+intervals[word.reviewStage-1]*24*60*60*1000;
+        }
+        state.xp += 2;
+      } else if (word) {
+        word.wrongCount=Number(word.wrongCount||0)+1;
+        word.reviewStage=0;
+        word.nextReview=Date.now()+60*60*1000;
+      }
+      persistState();
+      renderApp();
+    });
+
+    const reviewNext = document.getElementById("btn-review-next");
+    if (reviewNext) reviewNext.addEventListener("click",()=>{
+      if (reviewPracticeIndex < reviewPracticeQuestions.length-1) {
+        reviewPracticeIndex += 1;
+        reviewPracticeSelected = null;
+        reviewPracticeChecked = false;
+      } else {
+        reviewPracticeFinished = true;
+      }
+      renderApp();
+    });
+
+    const closeReview = document.getElementById("btn-close-review-practice");
+    if (closeReview) closeReview.addEventListener("click",()=>{
+      reviewPracticeMode = false;
+      reviewPracticeFinished = false;
+      activeTab = "review";
+      renderApp();
+    });
 
     document.querySelectorAll("[data-rev-tab]").forEach((t) => {
       t.addEventListener("click", () => {
