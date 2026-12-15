@@ -1013,7 +1013,7 @@ if (Capacitor.isNativePlatform()) {
       `;
     }
 
-    const promptIsEn = /^[A-Za-z0-9\s.,?!']+$/.test(ex.prompt);
+    const promptIsEn = /^[A-Za-z0-9\s.,?!']+$/.test(exercisePrompt);
 
     return `
       <div class="joghd-phone-frame" style="padding:16px;justify-content:space-between;">
