@@ -39,6 +39,8 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          python -m pip install --quiet Pillow
+          python scripts/generate-android-icons.py
 
       - name: Build Debug APK
         run: |
