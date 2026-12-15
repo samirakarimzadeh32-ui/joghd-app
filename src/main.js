@@ -408,14 +408,6 @@ if (Capacitor.isNativePlatform()) {
       ["خانواده", [["mother","مادر"],["father","پدر"],["sister","خواهر"],["brother","برادر"],["family","خانواده"],["child","کودک"]]],
       ["کلاس و وسایل", [["teacher","معلم"],["student","دانش‌آموز"],["desk","میز"],["chair","صندلی"],["bag","کیف"],["pencil","مداد"]]],
       ["خوراکی‌ها", [["water","آب"],["bread","نان"],["milk","شیر"],["apple","سیب"],["rice","برنج"],["egg","تخم‌مرغ"]]],
-      ["خانه و مکان‌ها", [["home","خانه"],["room","اتاق"],["door","در"],["window","پنجره"],["kitchen","آشپزخانه"],["garden","باغچه"]]]
-    ],
-    A0: [
-      ["الفبا و صداهای پایه", [["letter","حرف"],["sound","صدا"],["name","نام"],["word","کلمه"],["book","کتاب"],["pen","خودکار"]]],
-      ["عددها و رنگ‌ها", [["one","یک"],["two","دو"],["three","سه"],["red","قرمز"],["blue","آبی"],["green","سبز"]]],
-      ["خانواده", [["mother","مادر"],["father","پدر"],["sister","خواهر"],["brother","برادر"],["family","خانواده"],["child","کودک"]]],
-      ["کلاس و وسایل", [["teacher","معلم"],["student","دانش‌آموز"],["desk","میز"],["chair","صندلی"],["bag","کیف"],["pencil","مداد"]]],
-      ["خوراکی‌ها", [["water","آب"],["bread","نان"],["milk","شیر"],["apple","سیب"],["rice","برنج"],["egg","تخم‌مرغ"]]],
       ["خانه و مکان‌ها", [["home","خانه"],["room","اتاق"],["door","در"],["window","پنجره"],["kitchen","آشپزخانه"],["garden","باغچه"]]],
       ["حیوانات", [["cat","گربه"],["dog","سگ"],["bird","پرنده"],["fish","ماهی"],["horse","اسب"],["rabbit","خرگوش"]]],
       ["میوه‌ها و سبزیجات", [["banana","موز"],["orange","پرتقال"],["grape","انگور"],["carrot","هویج"],["potato","سیب‌زمینی"],["tomato","گوجه‌فرنگی"]]],
@@ -481,6 +473,111 @@ if (Capacitor.isNativePlatform()) {
       ["دقت در استدلال", [["concede","پذیرفتن از روی استدلال"],["refute","رد کردن"],["corroborate","تأیید با شواهد"],["extrapolate","برون‌یابی کردن"],["reconcile","سازگار کردن"],["qualify","محدود و دقیق کردن"]]]
     ]
   };
+
+  // Expanded topic paths: 20 topic lessons for every CEFR/pre-A1 level.
+  const LEVEL_TOPIC_EXPANSIONS = {
+    A1: [
+      ["معرفی و اطلاعات شخصی", [["first name","نام کوچک"],["surname","نام خانوادگی"],["address","نشانی"],["nationality","ملیت"],["age","سن"],["birthday","روز تولد"]]],
+      ["غذا و آشپزی", [["vegetable","سبزی"],["chicken","مرغ"],["cheese","پنیر"],["soup","سوپ"],["cook","آشپزی کردن"],["hungry","گرسنه"]]],
+      ["خانه و کارهای خانه", [["bedroom","اتاق خواب"],["bathroom","حمام"],["floor","کف"],["clean","تمیز کردن"],["wash","شستن"],["comfortable","راحت"]]],
+      ["شغل‌ها و محل کار", [["office","دفتر"],["manager","مدیر"],["worker","کارگر"],["meeting","جلسه"],["computer","رایانه"],["busy","مشغول"]]],
+      ["ورزش و سرگرمی", [["football","فوتبال"],[" swimming","شنا"],["music","موسیقی"],["movie","فیلم"],["hobby","سرگرمی"],["weekend","آخر هفته"]]],
+      ["حمل‌ونقل", [["bus","اتوبوس"],["train","قطار"],["car","خودرو"],["bicycle","دوچرخه"],["drive","رانندگی کردن"],["travel","سفر کردن"]]],
+      ["آب‌وهوا و فصل‌ها", [["spring","بهار"],["summer","تابستان"],["autumn","پاییز"],["winter","زمستان"],["cloudy","ابری"],["sunny","آفتابی"]]],
+      ["بدن و سلامتی روزمره", [["arm","بازو"],["leg","پا"],["stomach","شکم"],["tooth","دندان"],["fever","تب"],["pain","درد"]]],
+      ["مکان‌های عمومی", [["library","کتابخانه"],["museum","موزه"],["cinema","سینما"],["supermarket","سوپرمارکت"],["pharmacy","داروخانه"],["post office","اداره پست"]]],
+      ["دوستان و روابط", [["friend","دوست"],["neighbor","همسایه"],["kind","مهربان"],["funny","بامزه"],["help","کمک کردن"],["visit","دیدار کردن"]]],
+      ["افعال روزانه", [["wake up","بیدار شدن"],["get dressed","لباس پوشیدن"],["leave","ترک کردن"],["arrive","رسیدن"],["start","شروع کردن"],["finish","تمام کردن"]]],
+      ["گرامر حال ساده", [["usually","معمولاً"],["often","اغلب"],["sometimes","گاهی"],["never","هرگز"],["always","همیشه"],["every day","هر روز"]]],
+      ["سؤال پرسیدن", [["who","چه کسی"],["what","چه چیزی"],["where","کجا"],["when","چه زمانی"],["why","چرا"],["how","چگونه"]]],
+      ["مقایسه ساده", [["bigger","بزرگ‌تر"],["smaller","کوچک‌تر"],["cheaper","ارزان‌تر"],["better","بهتر"],["older","قدیمی‌تر"],["than","از (در مقایسه)"]]]
+    ],
+    A2: [
+      ["هتل و اقامت", [["reception","پذیرش"],["single room","اتاق یک‌نفره"],["double room","اتاق دونفره"],["available","موجود"],["check in","پذیرش شدن"],["check out","تسویه و خروج"]]],
+      ["فرودگاه و پرواز", [["boarding pass","کارت پرواز"],["gate","گیت"],["flight","پرواز"],["luggage","بار سفر"],["delayed","با تأخیر"],["destination","مقصد"]]],
+      ["خاطرات و گذشته", [["childhood","کودکی"],["memory","خاطره"],["visited","بازدید کرد"],["decided","تصمیم گرفت"],["happened","اتفاق افتاد"],["remember","به یاد آوردن"]]],
+      ["برنامه‌ریزی آینده", [["plan","برنامه"],["予定","برنامه‌ریزی"],["probably","احتمالاً"],["expect","انتظار داشتن"],["appointment","قرار"],["schedule","برنامه زمانی"]]],
+      ["خرید و خدمات", [["refund","بازپرداخت"],["receipt","رسید"],["exchange","تعویض"],["customer","مشتری"],["discount","تخفیف"],["complaint","شکایت"]]],
+      ["توصیف شخصیت", [["patient","صبور"],["generous","سخاوتمند"],["honest","صادق"],["reliable","قابل اعتماد"],["shy","خجالتی"],["confident","بااعتمادبه‌نفس"]]],
+      ["ارتباط تلفنی", [["call back","دوباره تماس گرفتن"],["voicemail","پیام صوتی"],["line","خط تلفن"],["hold on","منتظر ماندن"],["available","در دسترس"],["message","پیام"]]],
+      ["رسانه و اینترنت", [["website","وب‌سایت"],["download","بارگیری کردن"],["password","گذرواژه"],["search","جست‌وجو"],["social media","رسانه اجتماعی"],["online","آنلاین"]]],
+      ["آموزش و کلاس", [["course","دوره"],["exam","امتحان"],["pass","قبول شدن"],["fail","رد شدن"],["improve","بهبود دادن"],["practice","تمرین"]]],
+      ["محیط زیست روزمره", [["rubbish","زباله"],["plastic","پلاستیک"],["reusable","چندبارمصرف"],["save energy","صرفه‌جویی انرژی"],["public transport","حمل‌ونقل عمومی"],["protect","محافظت کردن"]]],
+      ["مکالمه و دعوت", [["Would you like","مایلی؟"],["invitation","دعوت‌نامه"],["accept","پذیرفتن"],["refuse","رد کردن"],["perhaps","شاید"],["looking forward to","مشتاق بودن"]]],
+      ["افعال عبارتی پایه", [["look for","دنبال چیزی گشتن"],["find out","متوجه شدن"],["turn on","روشن کردن"],["turn off","خاموش کردن"],["pick up","برداشتن"],["give up","تسلیم شدن"]]],
+      ["تجربه و حال کامل", [["ever","تا به حال"],["never","هرگز"],["already","قبلاً"],["yet","هنوز"],["recently","اخیراً"],["experience","تجربه"]]],
+      ["مقایسه و انتخاب", [["although","اگرچه"],["however","با این حال"],["cheerful","شاد"],["convenient","راحت و مناسب"],["crowded","شلوغ"],["prefer","ترجیح دادن"]]]
+    ],
+    B1: [
+      ["مصاحبه شغلی", [["qualification","صلاحیت"],["strength","نقطه قوت"],["weakness","نقطه ضعف"],["candidate","نامزد شغل"],["hire","استخدام کردن"],["salary expectation","حقوق مورد انتظار"]]],
+      ["ارائه و سخنرانی", [["audience","مخاطبان"],["outline","طرح کلی"],["slide","اسلاید"],["introduce","معرفی کردن"],["highlight","برجسته کردن"],["conclude","نتیجه‌گیری کردن"]]],
+      ["رسانه و خبر", [["broadcast","پخش کردن"],["reporter","خبرنگار"],["reliable source","منبع معتبر"],["breaking news","خبر فوری"],["coverage","پوشش خبری"],["misleading","گمراه‌کننده"]]],
+      ["روابط و تعارض", [["misunderstanding","سوءتفاهم"],["apologize","عذرخواهی کردن"],["compromise","سازش"],["resolve","حل کردن"],["argument","بحث"],["trust","اعتماد"]]],
+      ["داستان‌گویی", [["meanwhile","در همین حین"],["eventually","سرانجام"],["suddenly","ناگهان"],["unfortunately","متأسفانه"],["realize","متوجه شدن"],["escape","فرار کردن"]]],
+      ["شرطی‌ها", [["unless","مگر اینکه"],["provided that","به شرط اینکه"],["as long as","تا زمانی که"],["otherwise","در غیر این صورت"],["regret","پشیمانی"],["possibility","احتمال"]]],
+      ["افعال عبارتی", [["carry on","ادامه دادن"],["put off","به تعویق انداختن"],["run out of","تمام کردن"],["get along","کنار آمدن"],["look after","مراقبت کردن"],["deal with","رسیدگی کردن"]]],
+      ["تحصیل و دانشگاه", [["scholarship","بورسیه"],["tuition","شهریه"],["lecture hall","سالن سخنرانی"],["submit","تحویل دادن"],["plagiarism","سرقت علمی"],["graduate","فارغ‌التحصیل شدن"]]],
+      ["کار داوطلبانه و اجتماع", [["charity","خیریه"],["fundraise","جمع‌آوری کمک مالی"],["donation","کمک مالی"],["campaign","کارزار"],["shelter","پناهگاه"],["awareness","آگاهی"]]],
+      ["سلامت روان و تعادل", [["well-being","بهزیستی"],["burnout","فرسودگی"],["cope with","کنار آمدن با"],["pressure","فشار"],["relaxation","آرام‌سازی"],["work-life balance","تعادل کار و زندگی"]]],
+      ["نوشتن ایمیل رسمی", [["regarding","در رابطه با"],["furthermore","علاوه بر این"],["attach","پیوست کردن"],["request","درخواست"],[" appreciate","قدردانی کردن"],["sincerely","با احترام"]]],
+      ["تکنولوژی در زندگی", [["artificial intelligence","هوش مصنوعی"],["data","داده"],["digital footprint","ردپای دیجیتال"],["cybercrime","جرم سایبری"],["update","به‌روزرسانی"],["accessibility","دسترس‌پذیری"]]],
+      ["توصیف تغییرات", [["increase","افزایش یافتن"],["decline","کاهش یافتن"],["gradually","به‌تدریج"],["significantly","به‌طور چشمگیر"],["remain stable","ثابت ماندن"],["trend","روند"]]],
+      ["بحث و توافق", [["whereas","درحالی‌که"],["nevertheless","بااین‌وجود"],["in contrast","در مقابل"],["to some extent","تا حدی"],["point of view","دیدگاه"],["convince","متقاعد کردن"]]]
+    ],
+    B2: [
+      ["مذاکره و چانه‌زنی", [["counteroffer","پیشنهاد متقابل"],["concession","امتیازدهی"],["mutual benefit","سود متقابل"],["bargain","چانه‌زنی"],["terms and conditions","شرایط و ضوابط"],["deadlock","بن‌بست"]]],
+      ["مقاله استدلالی", [["thesis statement","گزاره اصلی"],["counterargument","استدلال مخالف"],["rebuttal","پاسخ به استدلال مخالف"],["coherent","منسجم"],["compelling","قانع‌کننده"],["evidence-based","مبتنی بر شواهد"]]],
+      ["گزارش و تحلیل داده", [["figure","رقم"],["proportion","نسبت"],["fluctuate","نوسان داشتن"],["account for","تشکیل دادن"],["respectively","به‌ترتیب"],["marginal","جزئی"]]],
+      ["زبان حقوقی و مقررات", [["compliance","رعایت مقررات"],["liability","مسئولیت حقوقی"],["jurisdiction","صلاحیت قضایی"],["contractual","قراردادی"],["enforce","اجرا کردن"],["breach","نقض"]]],
+      ["اقتصاد و بازار", [["inflation","تورم"],["recession","رکود"],["supply chain","زنجیره تأمین"],["market share","سهم بازار"],["profit margin","حاشیه سود"],["volatile","پرنوسان"]]],
+      ["روان‌شناسی و رفتار", [["cognitive","شناختی"],["perception","ادراک"],["motivation","انگیزه"],["reinforce","تقویت کردن"],["habitual","عادتی"],["self-aware","خودآگاه"]]],
+      ["رسانه و سواد اطلاعاتی", [["fact-check","راستی‌آزمایی"],["source credibility","اعتبار منبع"],["editorial","سرمقاله"],["sensationalism","هیجان‌سازی رسانه‌ای"],["agenda","دستور کار"],["manipulate","دست‌کاری کردن"]]],
+      ["محیط زیست و سیاست", [["carbon footprint","ردپای کربن"],["deforestation","جنگل‌زدایی"],["conservation","حفاظت"],["regulation","مقررات"],["offset","جبران کردن"],["resilient","تاب‌آور"]]],
+      ["زبان رسمی و غیررسمی", [["colloquial","محاوره‌ای"],["formal register","سبک رسمی"],["courteous","مودبانه"],["blunt","بی‌پرده"],["tactful","با ملاحظه"],["appropriate","مناسب"]]],
+      ["اصطلاحات طبیعی", [["break the ice","یخ جمع را شکستن"],["on the same page","هم‌نظر بودن"],["a long shot","احتمال کم"],["under the weather","ناخوش"],["keep someone posted","در جریان گذاشتن"],["cut corners","سرهم‌بندی کردن"]]],
+      ["فناوری و اخلاق", [["algorithmic bias","سوگیری الگوریتمی"],["data breach","نشت داده"],["surveillance","نظارت"],["consent","رضایت"],["transparency","شفافیت"],["accountability","پاسخ‌گویی"]]],
+      ["سخنرانی متقاعدکننده", [["rhetorical question","پرسش بلاغی"],["anecdote","حکایت کوتاه"],["emphasis","تأکید"],["call to action","دعوت به اقدام"],["engage","درگیر کردن"],["address concerns","پرداختن به نگرانی‌ها"]]],
+      ["افعال و ساختارهای پیشرفته", [["had it not been","اگر نبود"],["were it not for","اگر نبود"],["not only ... but also","نه تنها... بلکه"],["regardless of","صرف‌نظر از"],["in light of","با توجه به"],["consequently","در نتیجه"]]],
+      ["فرهنگ و هویت", [["cultural heritage","میراث فرهنگی"],["assimilation","همگون‌سازی"],["stereotype","کلیشه"],["diversity","تنوع"],["belonging","احساس تعلق"],["intercultural","بینافرهنگی"]]]
+    ],
+    C1: [
+      ["روش‌شناسی پژوهش", [["qualitative","کیفی"],["quantitative","کمی"],["sampling","نمونه‌گیری"],["replicate","تکرارپذیر کردن"],["peer review","داوری همتا"],["limitation","محدودیت"]]],
+      ["نگارش دانشگاهی", [["abstract","چکیده"],["literature review","مرور ادبیات"],["citation","ارجاع"],["plagiarism","سرقت علمی"],["dissertation","رساله"],["implications","پیامدها"]]],
+      ["گفتمان و بلاغت", [["register","سطح زبانی"],["metaphor","استعاره"],["framing","چارچوب‌بندی"],["presupposition","پیش‌انگاره"],["discourse marker","نشانگر گفتمان"],["persuasive appeal","تمهید اقناعی"]]],
+      ["سیاست عمومی", [["governance","حکمرانی"],["stakeholder","ذی‌نفع"],["implementation","اجرا"],["oversight","نظارت عالی"],["accountability","پاسخ‌گویی"],["public mandate","پشتوانه عمومی"]]],
+      ["اقتصاد و توسعه", [["macroeconomic","کلان‌اقتصادی"],["redistribution","بازتوزیع"],["externality","اثر بیرونی"],["fiscal policy","سیاست مالی"],["labor market","بازار کار"],["structural reform","اصلاح ساختاری"]]],
+      ["اخلاق کاربردی", [["moral dilemma","دوراهی اخلاقی"],["conflict of interest","تعارض منافع"],["proportionality","تناسب"],["impartiality","بی‌طرفی"],["integrity","درستکاری"],["accountable","پاسخ‌گو"]]],
+      ["ادبیات و نقد", [["narrative voice","صدای روایت"],["subtext","معنای ضمنی"],["motif","بن‌مایه"],["foreshadowing","پیش‌آگاهی"],["ambiguity","ابهام"],["characterization","شخصیت‌پردازی"]]],
+      ["مذاکره سطح بالا", [["leverage","اهرم فشار"],["alignment","هم‌سویی"],["deliberation","سنجش و شور"],["trade-off","موازنه بده‌بستان"],["contingency","شرط احتمالی"],["concession","امتیاز"]]],
+      ["ظرافت معنایی", [["connotation","بار معنایی"],["denotation","معنای صریح"],["euphemism","حسن تعبیر"],["understatement","کم‌گویی"],["qualifier","قید محدودکننده"],["hedging","بیان محتاطانه"]]],
+      ["علم و فناوری", [["breakthrough","دستاورد بزرگ"],["replicability","تکرارپذیری"],["emerging technology","فناوری نوظهور"],["ethical oversight","نظارت اخلاقی"],["deployment","استقرار"],["unintended consequence","پیامد ناخواسته"]]],
+      ["جامعه‌شناسی", [["social mobility","تحرک اجتماعی"],["stratification","قشربندی"],["marginalization","به‌حاشیه‌رانی"],["collective identity","هویت جمعی"],["social cohesion","انسجام اجتماعی"],["institutional","نهادی"]]],
+      ["تحلیل انتقادی", [["scrutinize","موشکافی کردن"],["corroborate","تأیید با شواهد"],["undermine","تضعیف کردن"],["extrapolate","برون‌یابی کردن"],["substantiate","مستند کردن"],["reconcile","آشتی دادن"]]],
+      ["سبک و لحن", [["acerbic","نیش‌دار"],["measured","سنجیده"],["authoritative","معتبر و قاطع"],["contemplative","متفکرانه"],["derisive","تمسخرآمیز"],["ambiguous","دوپهلو"]]],
+      ["محیط زیست پیشرفته", [["biodiversity loss","کاهش تنوع زیستی"],["carbon sequestration","جذب کربن"],["circular economy","اقتصاد چرخشی"],["ecological threshold","آستانه بوم‌شناختی"],["degradation","تخریب"],["stewardship","سرپرستی مسئولانه"]]]
+    ],
+    C2: [
+      ["واژگان ادبی نادر", [["recondite","دشوارفهم"],["obfuscate","مبهم‌سازی کردن"],["perspicacious","تیزبین"],["inchoate","نارس و شکل‌نگرفته"],[" trenchant","برنده و نافذ"],["sesquipedalian","درازواژه‌پسند"]]],
+      ["طنز و کنایه", [["deadpan","طنز خشک"],["sarcasm","طعنه"],["parody","نقیضه"],["lampoon","هجو کردن"],["innuendo","کنایه تلویحی"],["pastiche","تقلید سبکی"]]],
+      ["فلسفه زبان", [["referent","مرجع زبانی"],["semantic","معنایی"],["pragmatics","کاربردشناسی"],["polysemy","چندمعنایی"],["prescriptivism","تجویزگرایی"],["deconstruction","واسازی"]]],
+      ["استدلال پیچیده", [["concede","پذیرفتن"],["rebut","پاسخ نقضی دادن"],["qualify","مقید کردن"],["circumvent","دور زدن"],["entail","مستلزم بودن"],["invalidate","بی‌اعتبار کردن"]]],
+      ["سبک‌شناسی", [["archaism","باستان‌گرایی"],[" neologism","واژه‌سازی نو"],["idiolect","سبک فردی گفتار"],["cadence","آهنگ کلام"],["euphony","خوش‌آهنگی"],["register shift","تغییر سطح زبانی"]]],
+      ["ترکیب‌های اصطلاحی", [["to no avail","بی‌نتیجه"],["by dint of","به‌واسطه"],["in the wake of","در پیِ"],["at odds with","در تضاد با"],["for all intents and purposes","عملاً"],["to the detriment of","به زیانِ"]]],
+      ["متون حقوقی تخصصی", [["jurisprudence","فلسفه حقوق"],["precedent","رویه قضایی"],["indemnify","غرامت دادن"],["notwithstanding","علی‌رغم"],["hereinafter","از این پس"],["in perpetuity","برای همیشه"]]],
+      ["زبان علمی دقیق", [["stochastic","تصادفی"],["isomorphic","هم‌ریخت"],["nontrivial","غیربدیهی"],["parsimonious","کمینه‌گرا"],["causality","علیت"],["epistemic","معرفت‌شناختی"]]],
+      ["ترجمه مفهومی", [["untranslatable","ترجمه‌ناپذیر"],["equivalence","هم‌ارزی"],["domestication","بومی‌سازی ترجمه"],["foreignization","بیگانه‌سازی ترجمه"],["register","سبک زبانی"],["semantic loss","از‌دست‌رفتن معنا"]]],
+      ["گفتمان و قدرت", [["hegemony","هژمونی"],["marginal discourse","گفتمان حاشیه‌ای"],["legitimacy","مشروعیت"],["rhetorical device","آرایه بلاغی"],["ideological","ایدئولوژیک"],["discursive","گفتمانی"]]],
+      ["ظرافت‌های فرهنگی", [["zeitgeist","روح زمانه"],["schadenfreude","لذت از بدبیاری دیگران"],["déjà vu","آشنایی‌پنداری"],["propriety","نزاکت"],["tacit","ضمنی و ناگفته"],["idiosyncratic","ویژه و نامتعارف"]]],
+      ["بیان شفاهی بداهه", [["impromptu","بداهه"],["extemporaneous","فی‌البداهه"],["articulate","شیوا بیان کردن"],["circumlocution","حاشیه‌گویی"],["eloquent","فصیح"],["composure","خونسردی"]]],
+      ["نقد و تفسیر ادبی", [["intertextuality","بینامتنیت"],["unreliable narrator","راوی ناموثق"],["metonymy","مجاز مرسل"],["synecdoche","مجاز جزء و کل"],["enjambment","ادامه نحوی در سطر بعد"],["polyphonic","چندصدایی"]]],
+      ["معنا و منطق", [["fallacy","مغالطه"],["tautology","تکرار بدیهی"],["paradox","تناقض‌نما"],["deduction","قیاس استنتاجی"],["induction","استقرا"],["abduction","استنتاج بهترین تبیین"]]]
+    ]
+  };
+  Object.entries(LEVEL_TOPIC_EXPANSIONS).forEach(([level, topics]) => {
+    const target = LEVEL_TOPICS[level];
+    if (target) target.push(...topics);
+  });
+
   LEVEL_ORDER.forEach((level) => {
     const topics = LEVEL_TOPICS[level];
     if (!topics) return;
