@@ -1562,7 +1562,7 @@ if (Capacitor.isNativePlatform()) {
       return builtTokens.join(" ").trim() === ex.answer.trim();
     }
     if (ex.type === "PRONUNCIATION_SPEAK") {
-      const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\\s+/g, " ").trim();
+      const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
       const target = normalize(ex.targetSpeech || ex.answer);
       const spoken = normalize(speechOutput);
       if (!target || !spoken) return false;
