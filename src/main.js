@@ -396,6 +396,28 @@ if (Capacitor.isNativePlatform()) {
     return CURRICULUM_UNITS.flatMap((u) => u.lessons);
   }
 
+  function getSelectedCurriculumLevel(level = "A0") {
+    if (level === "A0") return "A0";
+    if (level === "A1" || level === "A2") return "A1";
+    return "B1";
+  }
+
+  function getSelectedUnits(level = state.selectedLevel || "A0") {
+    const track = getSelectedCurriculumLevel(level);
+    return CURRICULUM_UNITS.filter((unit) => unit.level === track);
+  }
+
+  function getSelectedLessons(level = state.selectedLevel || "A0") {
+    return getSelectedUnits(level).flatMap((unit) => unit.lessons);
+  }
+
+  function unlockSelectedStartingLesson(level = state.selectedLevel || "A0") {
+    const first = getSelectedLessons(level)[0];
+    if (!first) return;
+    const prev = state.lessonProgress[first.id] || {};
+    state.lessonProgress[first.id] = { unlocked: true, completed: Boolean(prev.completed), bestAccuracy: Number(prev.bestAccuracy || 0) };
+  }
+
   function createDefaultState() {
     const allLessons = getAllLessonsFlat();
     const lessonProgress = {};
@@ -464,6 +486,7 @@ if (Capacitor.isNativePlatform()) {
   }
 
   let state = loadState();
+  unlockSelectedStartingLesson();
 
   function persistState() {
     syncHeartRecovery();
@@ -616,10 +639,13 @@ if (Capacitor.isNativePlatform()) {
 
   function renderOnboarding() {
     const levels = [
-      { code: "A0", title: "کاملاً مبتدی", sub: "از صفر و سلام و احوالپرسی شروع می‌کنم" },
-      { code: "A1", title: "کمی انگلیسی بلدم", sub: "کلمات پایه و روزمره را می‌شناسم" },
-      { code: "B1", title: "سطح متوسط", sub: "می‌توانم جملات کامل و دیدگاه بیان کنم" },
-      { code: "C1", title: "پیشرفته", sub: "به دنبال مکالمه روان‌تر و اصطلاحات هستم" }
+      { code: "A0", title: "کاملاً مبتدی", sub: "شروع از الفبا و صفر" },
+      { code: "A1", title: "مبتدی", sub: "عبارت‌ها و جمله‌های ساده" },
+      { code: "A2", title: "پایه رو به متوسط", sub: "مکالمه‌های روزمره" },
+      { code: "B1", title: "متوسط", sub: "جمله‌سازی و بیان دیدگاه" },
+      { code: "B2", title: "متوسط رو به پیشرفته", sub: "متن‌ها و مکالمه‌های پیچیده‌تر" },
+      { code: "C1", title: "پیشرفته", sub: "بیان روان و دقیق" },
+      { code: "C2", title: "تسلط نزدیک به native", sub: "درک و کاربرد پیشرفته زبان" }
     ];
     const goals = [5, 10, 15, 20];
 
@@ -701,7 +727,7 @@ if (Capacitor.isNativePlatform()) {
   }
 
   function getNextUnlockedLesson() {
-    const all = getAllLessonsFlat();
+    const all = getSelectedLessons();
     return all.find((l) => {
       const p = state.lessonProgress[l.id];
       return p && p.unlocked && !p.completed;
@@ -709,7 +735,7 @@ if (Capacitor.isNativePlatform()) {
   }
 
   function renderHome() {
-    const allLessons = getAllLessonsFlat();
+    const allLessons = getSelectedLessons();
     const completedCount = allLessons.filter((l) => state.lessonProgress[l.id]?.completed).length;
     const nextLesson = getNextUnlockedLesson();
     const today = getTodayIso();
@@ -769,7 +795,7 @@ if (Capacitor.isNativePlatform()) {
     return `
       ${renderTopStatusBar()}
       <div class="main-content">
-        ${CURRICULUM_UNITS.map((unit) => `
+        ${getSelectedUnits().map((unit) => `
           <div class="joghd-card">
             <div style="background:var(--forest);color:var(--white);padding:12px 14px;border-radius:14px;margin-bottom:12px;">
               <div style="font-size:12px;color:var(--mint);">سطح ${unit.level} • ${unit.levelTitle}</div>
@@ -1253,7 +1279,7 @@ if (Capacitor.isNativePlatform()) {
       bestAccuracy: Math.max(prev.bestAccuracy || 0, accuracy)
     };
 
-    const all = getAllLessonsFlat();
+    const all = getSelectedLessons();
     const idx = all.findIndex((l) => l.id === lesson.id);
     if (idx !== -1 && idx + 1 < all.length) {
       const nextId = all[idx + 1].id;
@@ -1383,11 +1409,7 @@ if (Capacitor.isNativePlatform()) {
           state.onboardingCompleted = true;
           state.selectedLevel = tempLevel;
           state.dailyGoalMinutes = tempGoal;
-          const all = getAllLessonsFlat();
-          const levelLesson = all.find((l) => l.id.startsWith(tempLevel.toLowerCase()));
-          if (levelLesson && state.lessonProgress[levelLesson.id]) {
-            state.lessonProgress[levelLesson.id].unlocked = true;
-          }
+          unlockSelectedStartingLesson(tempLevel);
           persistState();
           renderApp();
         }
