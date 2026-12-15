@@ -33,15 +33,19 @@ html, body {
 
 .app-shell-wrapper {
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  justify-content: stretch;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
   padding: 0;
+  overflow-x: hidden;
 }
 
 .joghd-phone-frame {
   width: 100%;
-  max-width: 440px;
+  max-width: none;
+  min-width: 0;
   min-height: 100vh;
   background-color: var(--cream);
   position: relative;
@@ -49,6 +53,7 @@ html, body {
   flex-direction: column;
   box-shadow: 0 12px 36px rgba(18, 61, 50, 0.14);
   overflow-x: hidden;
+  margin-inline: auto;
 }
 
 .status-header {
@@ -224,10 +229,11 @@ html, body {
 .bottom-nav {
   position: fixed;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  transform: none;
   width: 100%;
-  max-width: 440px;
+  max-width: none;
   background-color: var(--white);
   border-top: 1px solid rgba(36, 55, 70, 0.1);
   display: grid;
@@ -367,4 +373,17 @@ html, body {
   max-width: 380px;
   width: 100%;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Keep the Android WebView layout fitted to the full device viewport. */
+html, body, #app {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+.main-content, .joghd-card, .forest-hero-card {
+  min-width: 0;
+  max-width: 100%;
 }
