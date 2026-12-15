@@ -403,9 +403,11 @@ if (Capacitor.isNativePlatform()) {
       words.forEach((word, index) => {
         const faOptions = [word.fa, ...allFa.filter((v) => v !== word.fa)].slice(0, 4);
         const enOptions = [word.en, ...allEn.filter((v) => v !== word.en)].slice(0, 4);
-        const sentence = word.exEn && word.exEn.toLowerCase().includes(word.en.toLowerCase())
-          ? word.exEn.replace(new RegExp(word.en.replace(/[.*+?^${}()|[\]\\]/g, "\\  function getAllLessonsFlat() {"), "i"), "_____")
-          : word.exEn || word.en;
+        const originalSentence = word.exEn || word.en;
+        const sentenceIndex = originalSentence.toLowerCase().indexOf(word.en.toLowerCase());
+        const sentence = sentenceIndex >= 0
+          ? originalSentence.slice(0, sentenceIndex) + "_____" + originalSentence.slice(sentenceIndex + word.en.length)
+          : originalSentence;
         generated.push(
           { type: "MULTIPLE_CHOICE", instruction: "معنی درست این واژه را انتخاب کن", prompt: word.en, audioText: word.en, options: faOptions, answer: word.fa, explanation: `\u00ab${word.en}\u00bb یعنی \u00ab${word.fa}\u00bb.` },
           { type: "MULTIPLE_CHOICE", instruction: "معادل انگلیسی معنی فارسی را پیدا کن", prompt: word.fa, options: enOptions, answer: word.en, explanation: `معادل انگلیسی \u00ab${word.fa}\u00bb عبارت \u00ab${word.en}\u00bb است.` },
