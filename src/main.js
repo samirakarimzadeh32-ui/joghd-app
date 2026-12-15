@@ -756,16 +756,16 @@ if (Capacitor.isNativePlatform()) {
     return icons[key] || "📘";
   }
 
-  function getWordImagePath(word) {
+  function getWordImagePosition(word) {
     const key = String(word || "").toLowerCase().trim();
-    const images = {
-      apple:"apple", bread:"bread", milk:"milk", water:"water",
-      cat:"cat", dog:"dog", bird:"bird", fish:"fish",
-      bag:"backpack", backpack:"backpack", pencil:"pencil", pen:"pencil",
-      book:"book", chair:"chair", home:"house", house:"house",
-      door:"door", tree:"tree", sun:"sun"
+    const positions = {
+      apple:"0% 0%", bread:"33.333% 0%", milk:"66.667% 0%", water:"100% 0%",
+      cat:"0% 33.333%", dog:"33.333% 33.333%", bird:"66.667% 33.333%", fish:"100% 33.333%",
+      bag:"0% 66.667%", backpack:"0% 66.667%", pencil:"33.333% 66.667%", pen:"33.333% 66.667%",
+      book:"66.667% 66.667%", chair:"100% 66.667%",
+      home:"0% 100%", house:"0% 100%", door:"33.333% 100%", tree:"66.667% 100%", sun:"100% 100%"
     };
-    return images[key] ? `/lesson-images/${images[key]}.webp` : "";
+    return positions[key] || "";
   }
 
   function expandLessonPractice() {
@@ -817,7 +817,7 @@ if (Capacitor.isNativePlatform()) {
         generated.push({
           type:"PICTURE_CHOICE", joghdExtra:true, wordId:word.id,
           instruction:"به تصویر نگاه کن و واژه درست را انتخاب کن",
-          prompt:word.fa, emoji:getWordEmoji(word.en), imageSrc:getWordImagePath(word.en), options:[word.en,...allEn.filter((v)=>v!==word.en)].slice(0,4),
+          prompt:word.fa, emoji:getWordEmoji(word.en), imagePosition:getWordImagePosition(word.en), options:[word.en,...allEn.filter((v)=>v!==word.en)].slice(0,4),
           answer:word.en, explanation:`این تصویر به واژه ${word.en} اشاره می‌کند؛ یعنی ${word.fa}.`
         });
       });
@@ -1453,7 +1453,7 @@ if (Capacitor.isNativePlatform()) {
                         (w) => `
                         <div class="joghd-card" style="padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
                           <div>
-                            ${getWordImagePath(w.en) ? `<img src="${getWordImagePath(w.en)}" alt="${escapeHtml(w.en)}" loading="lazy" style="width:76px;height:76px;object-fit:contain;border-radius:14px;margin-bottom:5px;" />` : `<div style="font-size:26px;margin-bottom:4px;">${getWordEmoji(w.en)}</div>`}
+                            ${getWordImagePosition(w.en) ? `<div role="img" aria-label="${escapeHtml(w.en)}" style="width:76px;height:76px;background-image:url(/lesson-images/flashcards.svg);background-size:400% 400%;background-position:${getWordImagePosition(w.en)};background-repeat:no-repeat;border-radius:14px;margin-bottom:5px;"></div>` : `<div style="font-size:26px;margin-bottom:4px;">${getWordEmoji(w.en)}</div>`}
             <div class="ltr-box" style="font-weight:700;font-size:17px;">${w.en}</div>
                             <div style="font-size:13.5px;">معنی: <strong>${w.fa}</strong> (${w.phonetic})</div>
                             <div style="font-size:12.5px;color:var(--forest);">مثال: ${w.exFa}</div>
@@ -1588,7 +1588,7 @@ if (Capacitor.isNativePlatform()) {
           }
 
           <div class="joghd-card" style="margin-bottom:14px;">
-            ${ex.imageSrc ? `<img src="${escapeHtml(ex.imageSrc)}" alt="${escapeHtml(ex.prompt || "آموزش تصویری")}" loading="lazy" style="display:block;width:170px;height:150px;object-fit:contain;margin:0 auto 10px;border-radius:16px;background:#fff;" />` : ex.emoji ? `<div style="font-size:44px;text-align:center;margin-bottom:8px;">${ex.emoji}</div>` : ""}
+            ${ex.imagePosition ? `<div role="img" aria-label="${escapeHtml(ex.prompt || "آموزش تصویری")}" style="width:170px;height:150px;background-image:url(/lesson-images/flashcards.svg);background-size:400% 400%;background-position:${ex.imagePosition};background-repeat:no-repeat;margin:0 auto 10px;border-radius:16px;background-color:#fff;"></div>` : ex.emoji ? `<div style="font-size:44px;text-align:center;margin-bottom:8px;">${ex.emoji}</div>` : ""}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <div class="${promptIsEn ? "ltr-box" : ""}" style="font-size:17px;font-weight:700;white-space:pre-line;">${exercisePrompt}</div>
               ${
