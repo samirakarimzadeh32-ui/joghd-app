@@ -571,8 +571,7 @@ if (Capacitor.isNativePlatform()) {
       ["بیان شفاهی بداهه", [["impromptu","بداهه"],["extemporaneous","فی‌البداهه"],["articulate","شیوا بیان کردن"],["circumlocution","حاشیه‌گویی"],["eloquent","فصیح"],["composure","خونسردی"]]],
       ["نقد و تفسیر ادبی", [["intertextuality","بینامتنیت"],["unreliable narrator","راوی ناموثق"],["metonymy","مجاز مرسل"],["synecdoche","مجاز جزء و کل"],["enjambment","ادامه نحوی در سطر بعد"],["polyphonic","چندصدایی"]]],
       ["معنا و منطق", [["fallacy","مغالطه"],["tautology","تکرار بدیهی"],["paradox","تناقض‌نما"],["deduction","قیاس استنتاجی"],["induction","استقرا"],["abduction","استنتاج بهترین تبیین"]]]
-    ]
-
+    ],
     A0: [
       ["حروف بزرگ و کوچک", [["uppercase","حروف بزرگ"],["lowercase","حروف کوچک"],["capital letter","حرف بزرگ"],["small letter","حرف کوچک"],["alphabet","الفبا"],["spell","هجی کردن"]]],
       ["صدای واکه‌ها", [["vowel","واکه"],["short sound","صدای کوتاه"],["long sound","صدای کشیده"],["sound","صدا"],["listen","گوش دادن"],["repeat","تکرار کردن"]]],
@@ -593,7 +592,7 @@ if (Capacitor.isNativePlatform()) {
       ["پوشش و خرید لباس", [["sleeves","آستین"],["cotton","پنبه"],["wool","پشم"],["changing room","اتاق پرو"],["fit","اندازه بودن"],["comfortable","راحت"]]],
       ["دعوت و قرار ملاقات", [["Are you free?","وقت داری؟"],["Would you like to","دوست داری؟"],["meet up","همدیگر را دیدن"],["at half past six","ساعت شش و نیم"],["That sounds great","عالی به نظر می‌رسد"],["I'm afraid I can't","متأسفانه نمی‌توانم"]]],
       ["توصیف مکان", [["quiet","آرام"],["crowded","شلوغ"],["modern","مدرن"],["historic","تاریخی"],["convenient","مناسب"],["far away","دور"]]],
-      ["گذران تعطیلات", [["beach","ساحل"],["camping","اردو زدن"],["sightseeing","بازدید از دیدنی‌ها"],["souvenir","سوغاتی"],["sunbathe","آفتاب گرفتن"],["旅","سفر"]]],
+      ["گذران تعطیلات", [["beach","ساحل"],["camping","اردو زدن"],["sightseeing","بازدید از دیدنی‌ها"],["souvenir","سوغاتی"],["sunbathe","آفتاب گرفتن"],["journey","سفر"]]],
       ["سلامت و عادت‌ها", [["drink water","آب نوشیدن"],["go for a walk","پیاده‌روی کردن"],["sleep early","زود خوابیدن"],["feel better","بهتر شدن"],["take a break","استراحت کردن"],["stay active","فعال ماندن"]]],
       ["ایمیل و پیام کوتاه", [["Hi there","سلام"],["I'm writing to","این پیام را می‌نویسم تا"],["Could you","ممکن است"],["Let me know","به من اطلاع بده"],["Best wishes","با بهترین آرزوها"],["Talk soon","به‌زودی صحبت می‌کنیم"]]]
     ],
@@ -643,10 +642,10 @@ if (Capacitor.isNativePlatform()) {
       ["ظرافت‌های معنایی", [["pejorative","دارای بار منفی"],["laudatory","ستایش‌آمیز"],["equivocal","دوپهلو"],["derogatory","تحقیرآمیز"],["tentative","موقت و محتاطانه"],["qualified claim","ادعای مقید"]]],
       ["طنز و کنایه پیشرفته", [["dry wit","طنز خشک"],["self-deprecation","خودتحقیری طنزآمیز"],["parody","نقیضه"],["lampoon","هجو تند"],["double entendre","ایهام دوگانه"],["deadpan delivery","اجرای بی‌حالت طنز"]]],
       ["ارتباط بین‌فرهنگی", [["high-context","بافت‌محور"],["low-context","صریح و کم‌بافت"],["face negotiation","مدیریت آبرو"],["cultural script","الگوی فرهنگی"],["pragmatic failure","ناکامی کاربردشناختی"],["code-switching","تغییر رمز زبانی"]]],
-      ["زبان تخصصی و حرفه‌ای", [["due diligence","بررسی موشکافانه"],["fiduciary duty","وظیفه امانی"],["materiality","اهمیت بااهمیت"],["contingent liability","بدهی احتمالی"],["strategic alignment","هم‌راستایی راهبردی"],["governance model","الگوی حاکمیت"]]]
+      ["زبان تخصصی و حرفه‌ای", [["due diligence","بررسی موشکافانه"],["fiduciary duty","وظیفه امانی"],["materiality","اهمیت ماهوی"],["contingent liability","بدهی احتمالی"],["strategic alignment","هم‌راستایی راهبردی"],["governance model","الگوی حاکمیت"]]]
     ],
     C2: [
-      ["متون ادبی دشوار", [["obfuscation","مبهم‌سازی"],["palimpsest","متن لایه‌لایه"],[" ekphrasis","توصیف ادبی اثر هنری"],["anagnorisis","لحظه بازشناسی"],["bathos","سقوط ناگهانی از والا به پیش‌پاافتاده"],["verisimilitude","واقع‌نمایی"]]],
+      ["متون ادبی دشوار", [["obfuscation","مبهم‌سازی"],["palimpsest","متن لایه‌لایه"],["ekphrasis","توصیف ادبی اثر هنری"],["anagnorisis","لحظه بازشناسی"],["bathos","سقوط ناگهانی از والا به پیش‌پاافتاده"],["verisimilitude","واقع‌نمایی"]]],
       ["بازی‌های زبانی", [["portmanteau","واژه آمیخته"],["spoonerism","جابه‌جایی آوایی آغاز واژه‌ها"],["malapropism","کاربرد واژه مشابهِ نادرست"],["antanaclasis","تکرار واژه با دو معنی"],["paronomasia","جناس"],["neologism","واژه نو"]]],
       ["ترجمه مفهومی", [["transcreation","آفرینش خلاق در ترجمه"],["untranslatability","ترجمه‌ناپذیری"],["compensation","جبران ترجمه‌ای"],["calque","گرته‌برداری"],["semantic shift","تغییر معنایی"],["pragmatic equivalence","هم‌ارزی کاربردشناختی"]]],
       ["گفتمان و تحلیل قدرت", [["interpellation","خطاب ایدئولوژیک"],["hegemony","هژمونی"],["performativity","اجرایی‌بودن زبان"],["othering","دیگری‌سازی"],["reification","شیءانگاری"],["genealogy","تبارشناسی"]]],
@@ -663,21 +662,60 @@ if (Capacitor.isNativePlatform()) {
     if (target) target.push(...topics);
   });
 
+  function buildLessonExample(level, topic, word) {
+    const examples = {
+      A0: `I can say “${word}” in English.`,
+      A1: `I use “${word}” when I talk about ${topic}.`,
+      A2: `I learned how to use “${word}” in a conversation about ${topic}.`,
+      B1: `In everyday conversations about ${topic}, I sometimes use “${word}”.`,
+      B2: `When discussing ${topic}, it is useful to understand how “${word}” is used.`,
+      C1: `A nuanced understanding of “${word}” helps speakers discuss ${topic} precisely.`,
+      C2: `The precise use of “${word}” can subtly shape an argument about ${topic}.`
+    };
+    return examples[level] || examples.A0;
+  }
+
+  function buildLessonExampleFa(level, topic, wordFa) {
+    const examples = {
+      A0: `می‌توانم واژه «${wordFa}» را به انگلیسی بگویم.`,
+      A1: `وقتی درباره «${topic}» صحبت می‌کنم، از «${wordFa}» استفاده می‌کنم.`,
+      A2: `یاد گرفتم در گفت‌وگویی درباره «${topic}» چگونه از «${wordFa}» استفاده کنم.`,
+      B1: `در مکالمه‌های روزمره درباره «${topic}»، گاهی از «${wordFa}» استفاده می‌کنم.`,
+      B2: `برای بحث درباره «${topic}»، دانستن کاربرد دقیق «${wordFa}» مفید است.`,
+      C1: `درک ظرافت کاربرد «${wordFa}» به بیان دقیق‌تر موضوع «${topic}» کمک می‌کند.`,
+      C2: `کاربرد دقیق «${wordFa}» می‌تواند ظرافت استدلال درباره «${topic}» را تغییر دهد.`
+    };
+    return examples[level] || examples.A0;
+  }
+
+  function buildLessonTeachingNote(level, topic) {
+    const notes = {
+      A0: `در این درس با واژه‌های پایه «${topic}» آشنا می‌شوی. اول معنی فارسی را یاد بگیر، بعد تلفظ انگلیسی را گوش بده و هر واژه را با صدای بلند تکرار کن.`,
+      A1: `در این درس واژه‌های «${topic}» را در جمله‌های کوتاه به کار می‌بری. به ترتیب کلمات و کاربرد فعل‌ها دقت کن و نمونه‌ها را با اطلاعات خودت تغییر بده.`,
+      A2: `در این درس زبان کاربردی «${topic}» را برای موقعیت‌های واقعی تمرین می‌کنی. به تفاوت زمان‌ها، عبارت‌های طبیعی و پیوند جمله‌ها توجه کن.`,
+      B1: `در این درس درباره «${topic}» نظر و تجربه بیان می‌کنی. برای توضیح دلیل، نتیجه و مثال از جمله‌های کامل و پیونددهنده‌های مناسب استفاده کن.`,
+      B2: `در این درس زبان دقیق‌تر «${topic}» را می‌آموزی. تفاوت لحن رسمی و غیررسمی، دقت واژگانی و ساختار استدلال را هنگام پاسخ‌گویی رعایت کن.`,
+      C1: `در این درس مفاهیم تخصصی «${topic}» را با توجه به بافت، لحن و دلالت ضمنی بررسی می‌کنی. هدف، انتخاب واژه دقیق و ساختن توضیح منسجم و ظریف است.`,
+      C2: `در این درس ظرافت‌های پیشرفته «${topic}» را تحلیل می‌کنی. به بار معنایی، سبک، پیش‌فرض‌ها و پیامدهای ضمنی انتخاب واژه توجه کن و از آن در استدلال مستقل بهره ببر.`
+    };
+    return notes[level] || notes.A0;
+  }
+
   LEVEL_ORDER.forEach((level) => {
     const topics = LEVEL_TOPICS[level];
     if (!topics) return;
     const lessons = topics.map(([topic, entries], index) => ({
       id: `gen_${level.toLowerCase()}_${index + 1}`,
       titleFa: topic,
-      objectiveFa: `یادگیری و کاربرد ۶ واژه و عبارت درباره «${topic}» در جمله‌های واقعی`,
+      objectiveFa: `یادگیری ${entries.length} واژه و عبارت درباره «${topic}»، کاربرد در جمله، شنیدار و مکالمه`,
       minutes: 12,
       xpReward: 45,
-      teachNoteFa: `در این درس واژه‌های مربوط به «${topic}» را با معنی، نمونه جمله و تمرین‌های متنوع یاد می‌گیری. ابتدا معنی را بخوان، سپس تلفظ را گوش بده و در پایان پاسخ‌ها را تمرین کن.`,
+      teachNoteFa: buildLessonTeachingNote(level, topic),
       newWords: entries.map(([en, fa], wordIndex) => ({
         id: `w_${level.toLowerCase()}_${index + 1}_${wordIndex + 1}`,
         en, fa, phonetic: "",
-        exEn: `We learned the word ${en} today.`,
-        exFa: `ما امروز واژه «${fa}» را یاد گرفتیم.`
+        exEn: buildLessonExample(level, topic, en),
+        exFa: buildLessonExampleFa(level, topic, fa)
       })),
       exercises: []
     }));
@@ -686,7 +724,7 @@ if (Capacitor.isNativePlatform()) {
       level,
       levelTitle: LEVEL_LABELS[level],
       titleFa: `دوره کامل ${LEVEL_LABELS[level]}`,
-      descFa: `۶ درس موضوعی، واژگان کاربردی و تمرین‌های شنیداری و نوشتاری سطح ${level}`,
+      descFa: `${lessons.length} درس موضوعی با واژگان، جمله‌سازی، شنیدار، گفتار و تمرین نوشتاری سطح ${level}`,
       lessons
     });
   });
