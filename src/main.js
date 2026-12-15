@@ -613,6 +613,16 @@ if (Capacitor.isNativePlatform()) {
         grammarTip:grammar.tip, explanation:`پاسخ درست: ${grammar.answer}. ${grammar.tip}`
       });
 
+      [first, second].forEach((word, idx) => {
+        generated.push({
+          type:"TEXT_INPUT", joghdExtra:true, wordId:word.id,
+          instruction:idx===0?"معادل انگلیسی را خودت تایپ کن":"جمله انگلیسی را بدون کمک کلمات بنویس",
+          prompt:idx===0?word.fa:(word.exFa || `با واژه ${word.fa} جمله بساز.`),
+          answer:idx===0?word.en:(word.exEn || `We learned the word ${word.en} today.`),
+          explanation:idx===0?`املای درست: ${word.en}`:`جمله نمونه: ${word.exEn || `We learned the word ${word.en} today.`}`
+        });
+      });
+
       const conversation = conversationByLevel[unit.level] || conversationByLevel.A0;
       generated.push({
         type:"CONVERSATION", joghdExtra:true, instruction:"در این مکالمه کدام پاسخ طبیعی‌تر است؟",
@@ -821,6 +831,7 @@ if (Capacitor.isNativePlatform()) {
   let selectedLeftMatch = null;
   let matchedPairsSet = [];
   let speechOutput = "";
+  let typedAnswer = "";
   let speechNotice = "";
   let checkedAnswer = false;
   let lastAnswerCorrect = false;
@@ -1265,6 +1276,13 @@ if (Capacitor.isNativePlatform()) {
             .join("")}
         </div>
       `;
+    } else if (ex.type === "TEXT_INPUT") {
+      canCheck = typedAnswer.trim().length > 0;
+      exerciseBody = `
+        <div class="joghd-card">
+          <label for="input-typed-answer" style="display:block;font-size:13px;color:var(--muted-text);margin-bottom:8px;">پاسخت را با صفحه‌کلید انگلیسی بنویس:</label>
+          <input id="input-typed-answer" type="text" autocomplete="off" value="${escapeHtml(typedAnswer)}" placeholder="Type your answer..." class="ltr-box" style="width:100%;padding:14px;border:2px solid var(--emerald);border-radius:14px;font-size:17px;background:white;" />
+        </div>
     } else if (ex.type === "PRONUNCIATION_SPEAK") {
       canCheck = speechOutput.trim().length > 0;
       exerciseBody = `
@@ -1598,6 +1616,7 @@ if (Capacitor.isNativePlatform()) {
     selectedLeftMatch = null;
     matchedPairsSet = [];
     speechOutput = "";
+    typedAnswer = "";
     speechNotice = "";
     checkedAnswer = false;
     lastAnswerCorrect = false;
@@ -1609,6 +1628,10 @@ if (Capacitor.isNativePlatform()) {
     }
     if (ex.type === "TRANSLATION_BUILD" || ex.type === "SENTENCE_ORDER") {
       return builtTokens.join(" ").trim() === ex.answer.trim();
+    }
+    if (ex.type === "TEXT_INPUT") {
+      const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+      return normalize(typedAnswer) === normalize(ex.answer);
     }
     if (ex.type === "PRONUNCIATION_SPEAK") {
       const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -2004,6 +2027,13 @@ if (Capacitor.isNativePlatform()) {
           renderApp();
         }
       });
+    });
+
+    const typedAnswerInput = document.getElementById("input-typed-answer");
+    if (typedAnswerInput) typedAnswerInput.addEventListener("input", () => {
+      typedAnswer = typedAnswerInput.value;
+      const checkButton = document.getElementById("btn-check-answer");
+      if (checkButton) checkButton.disabled = !typedAnswer.trim();
     });
 
     const btnRec = document.getElementById("btn-record-speech");
