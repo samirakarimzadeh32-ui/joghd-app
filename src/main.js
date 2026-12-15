@@ -1283,6 +1283,7 @@ if (Capacitor.isNativePlatform()) {
           <label for="input-typed-answer" style="display:block;font-size:13px;color:var(--muted-text);margin-bottom:8px;">پاسخت را با صفحه‌کلید انگلیسی بنویس:</label>
           <input id="input-typed-answer" type="text" autocomplete="off" value="${escapeHtml(typedAnswer)}" placeholder="Type your answer..." class="ltr-box" style="width:100%;padding:14px;border:2px solid var(--emerald);border-radius:14px;font-size:17px;background:white;" />
         </div>
+      `;
     } else if (ex.type === "PRONUNCIATION_SPEAK") {
       canCheck = speechOutput.trim().length > 0;
       exerciseBody = `
