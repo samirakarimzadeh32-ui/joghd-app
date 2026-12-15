@@ -393,6 +393,105 @@ if (Capacitor.isNativePlatform()) {
     }
   ];
 
+
+  // Independent, level-specific lesson paths. Each topic becomes a full lesson
+  // with vocabulary, examples, and varied practice generated below.
+  const LEVEL_ORDER = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"];
+  const LEVEL_LABELS = {
+    A0: "کاملاً مبتدی", A1: "مبتدی", A2: "پایه رو به متوسط",
+    B1: "متوسط", B2: "متوسط رو به پیشرفته", C1: "پیشرفته", C2: "تسلط پیشرفته"
+  };
+  const LEVEL_TOPICS = {
+    A0: [
+      ["الفبا و صداهای پایه", [["letter","حرف"],["sound","صدا"],["name","نام"],["word","کلمه"],["book","کتاب"],["pen","خودکار"]]],
+      ["عددها و رنگ‌ها", [["one","یک"],["two","دو"],["three","سه"],["red","قرمز"],["blue","آبی"],["green","سبز"]]],
+      ["خانواده", [["mother","مادر"],["father","پدر"],["sister","خواهر"],["brother","برادر"],["family","خانواده"],["child","کودک"]]],
+      ["کلاس و وسایل", [["teacher","معلم"],["student","دانش‌آموز"],["desk","میز"],["chair","صندلی"],["bag","کیف"],["pencil","مداد"]]],
+      ["خوراکی‌ها", [["water","آب"],["bread","نان"],["milk","شیر"],["apple","سیب"],["rice","برنج"],["egg","تخم‌مرغ"]]],
+      ["خانه و مکان‌ها", [["home","خانه"],["room","اتاق"],["door","در"],["window","پنجره"],["kitchen","آشپزخانه"],["garden","باغچه"]]]
+    ],
+    A1: [
+      ["برنامه روزانه", [["morning","صبح"],["evening","عصر"],["breakfast","صبحانه"],["work","کار"],["study","مطالعه کردن"],["sleep","خوابیدن"]]],
+      ["زمان و تقویم", [["today","امروز"],["tomorrow","فردا"],["yesterday","دیروز"],["week","هفته"],["month","ماه"],["minute","دقیقه"]]],
+      ["لباس و خرید", [["shirt","پیراهن"],["trousers","شلوار"],["shoes","کفش"],["price","قیمت"],["cheap","ارزان"],["size","اندازه"]]],
+      ["شهر و مسیر", [["street","خیابان"],["station","ایستگاه"],["market","بازار"],["left","چپ"],["right","راست"],["near","نزدیک"]]],
+      ["احساسات و توصیف", [["happy","خوشحال"],["tired","خسته"],["hungry","گرسنه"],["beautiful","زیبا"],["busy","مشغول"],["friendly","مهربان"]]],
+      ["سلامت پایه", [["doctor","پزشک"],["nurse","پرستار"],["medicine","دارو"],["headache","سردرد"],["healthy","سالم"],["hospital","بیمارستان"]]]
+    ],
+    A2: [
+      ["سفر و اقامت", [["passport","گذرنامه"],["luggage","بار سفر"],["reservation","رزرو"],["arrival","ورود"],["departure","حرکت"],["accommodation","محل اقامت"]]],
+      ["رستوران و سفارش", [["menu","منو"],[" 주문","سفارش"],["bill","صورتحساب"],["delicious","خوشمزه"],["ingredient","ماده غذایی"],["dessert","دسر"]]],
+      ["رفت‌وآمد", [["traffic","ترافیک"],["journey","سفر"],["platform","سکو"],["ticket","بلیت"],["direction","جهت"],["crossroad","چهارراه"]]],
+      ["تندرستی و سبک زندگی", [["exercise","ورزش"],["diet","رژیم غذایی"],["symptom","نشانه بیماری"],["appointment","قرار ملاقات"],["recovery","بهبودی"],["stress","فشار روانی"]]],
+      ["ارتباطات روزمره", [["message","پیام"],["invite","دعوت کردن"],["reply","پاسخ دادن"],["conversation","گفت‌وگو"],["promise","قول"],["suggest","پیشنهاد دادن"]]],
+      ["طبیعت و آب‌وهوا", [["weather","آب‌وهوا"],["temperature","دما"],["forest","جنگل"],["coast","ساحل"],["wildlife","حیات وحش"],["pollution","آلودگی"]]]
+    ],
+    B1: [
+      ["کار و حرفه", [["career","مسیر شغلی"],["colleague","همکار"],["deadline","مهلت نهایی"],["salary","حقوق"],["responsibility","مسئولیت"],["promotion","ارتقای شغلی"]]],
+      ["آموزش و یادگیری", [["assignment","تکلیف"],["research","پژوهش"],["degree","مدرک دانشگاهی"],["lecture","سخنرانی درسی"],["skill","مهارت"],["feedback","بازخورد"]]],
+      ["رسانه و فناوری", [["device","دستگاه"],["privacy","حریم خصوصی"],["account","حساب کاربری"],["upload","بارگذاری کردن"],["source","منبع"],["headline","تیتر"]]],
+      ["دیدگاه و استدلال", [["opinion","نظر"],["evidence","مدرک"],["argument","استدلال"],["claim","ادعا"],["benefit","مزیت"],["drawback","نقطه ضعف"]]],
+      ["جامعه و روابط", [["community","جامعه محلی"],["volunteer","داوطلب"],["equality","برابری"],["custom","رسم"],["relationship","رابطه"],["support","حمایت"]]],
+      ["محیط زیست", [["climate","اقلیم"],["resource","منبع"],["waste","زباله"],["recycle","بازیافت کردن"],["conservation","حفاظت"],["renewable","تجدیدپذیر"]]]
+    ],
+    B2: [
+      ["اقتصاد و تجارت", [["investment","سرمایه‌گذاری"],["revenue","درآمد"],["consumer","مصرف‌کننده"],["competition","رقابت"],["strategy","راهبرد"],["negotiation","مذاکره"]]],
+      ["فناوری پیشرفته", [["algorithm","الگوریتم"],["automation","خودکارسازی"],["cybersecurity","امنیت سایبری"],["database","پایگاه داده"],["interface","رابط کاربری"],["innovation","نوآوری"]]],
+      ["سیاست و جامعه", [["policy","سیاست‌گذاری"],["legislation","قانون‌گذاری"],["authority","اختیار"],["citizenship","شهروندی"],["welfare","رفاه"],["discrimination","تبعیض"]]],
+      ["محیط و پایداری", [["emission","انتشار آلاینده"],["biodiversity","تنوع زیستی"],["sustainability","پایداری"],["shortage","کمبود"],["ecosystem","بوم‌سازگان"],["mitigation","کاهش اثر"]]],
+      ["فرهنگ و هنر", [["heritage","میراث"],["exhibition","نمایشگاه"],["interpretation","تفسیر"],["audience","مخاطب"],["masterpiece","شاهکار"],["contemporary","معاصر"]]],
+      ["ارتباط حرفه‌ای", [["persuasive","متقاعدکننده"],["clarify","روشن کردن"],["emphasize","تأکید کردن"],["summarize","خلاصه کردن"],["negotiate","مذاکره کردن"],["collaborate","همکاری کردن"]]]
+    ],
+    C1: [
+      ["پژوهش و دانشگاه", [["hypothesis","فرضیه"],["methodology","روش‌شناسی"],["empirical","تجربی"],["findings","یافته‌ها"],["variable","متغیر"],["framework","چارچوب"]]],
+      ["تفکر انتقادی", [["assumption","پیش‌فرض"],["inference","استنباط"],["ambiguity","ابهام"],["bias","سوگیری"],["validity","اعتبار"],["contradiction","تناقض"]]],
+      ["زبان و معنا", [["connotation","بار معنایی"],["implication","دلالت ضمنی"],["idiomatic","اصطلاحی"],["rhetoric","فن بیان"],["subtlety","ظرافت"],["coherence","انسجام"]]],
+      ["اقتصاد کلان", [["inequality","نابرابری"],["expenditure","مخارج"],["fiscal","مالیاتی"],["monetary","پولی"],["incentive","مشوق"],["productivity","بهره‌وری"]]],
+      ["اخلاق و فلسفه", [["autonomy","خودمختاری"],["integrity","درستکاری"],["ethical","اخلاقی"],["paradox","تناقض‌نما"],["principle","اصل"],["conscience","وجدان"]]],
+      ["تحلیل و نگارش", [["synthesize","ترکیب و تلفیق کردن"],["evaluate","ارزیابی کردن"],["substantiate","مستند کردن"],["elaborate","بسط دادن"],["articulate","بیان روشن کردن"],["nuance","ظرافت معنایی"]]]
+    ],
+    C2: [
+      ["اصطلاحات دقیق", [["ubiquitous","همه‌جا حاضر"],["ephemeral","گذرا"],["meticulous","بسیار دقیق"],["ambivalent","دوگانه‌احساس"],["pragmatic","عمل‌گرا"],["intricate","پیچیده و ظریف"]]],
+      ["بیان بلاغی", [["eloquence","فصاحت"],["irony","طنز کنایه‌آمیز"],["hyperbole","اغراق"],["understatement","کم‌گویی عمدی"],["allusion","تلمیح"],["juxtaposition","هم‌نشانی"]]],
+      ["مفاهیم انتزاعی", [["ineffable","توصیف‌ناپذیر"],["transience","ناپایداری"],["dichotomy","دوگانگی"],["subjectivity","ذهنیت‌گرایی"],["resilience","تاب‌آوری"],["serendipity","کشف خوشایند اتفاقی"]]],
+      ["واژگان آکادمیک", [["paradigm","الگوواره"],["discourse","گفتمان"],["taxonomy","رده‌بندی"],["heuristic","میان‌بُر ذهنی"],["proposition","گزاره"],["corollary","نتیجه فرعی"]]],
+      ["ترکیب‌های پیشرفته", [["bear in mind","در نظر داشتن"],["come to terms with","کنار آمدن با"],["shed light on","روشن کردن موضوع"],["take precedence","اولویت داشتن"],["draw a distinction","تمایز قائل شدن"],["reach a consensus","به توافق رسیدن"]]],
+      ["دقت در استدلال", [["concede","پذیرفتن از روی استدلال"],[" refute","رد کردن"],["corroborate","تأیید با شواهد"],["extrapolate","برون‌یابی کردن"],["reconcile","سازگار کردن"],["qualify","محدود و دقیق کردن"]]]
+    ]
+  };
+  LEVEL_ORDER.forEach((level) => {
+    const topics = LEVEL_TOPICS[level];
+    if (!topics) return;
+    const lessons = topics.map(([topic, entries], index) => ({
+      id: `gen_${level.toLowerCase()}_${index + 1}`,
+      titleFa: topic,
+      objectiveFa: `یادگیری و کاربرد ۶ واژه و عبارت درباره «${topic}» در جمله‌های واقعی`,
+      minutes: 12,
+      xpReward: 45,
+      teachNoteFa: `در این درس واژه‌های مربوط به «${topic}» را با معنی، نمونه جمله و تمرین‌های متنوع یاد می‌گیری. ابتدا معنی را بخوان، سپس تلفظ را گوش بده و در پایان پاسخ‌ها را تمرین کن.`,
+      newWords: entries.map(([en, fa], wordIndex) => ({
+        id: `w_${level.toLowerCase()}_${index + 1}_${wordIndex + 1}`,
+        en, fa, phonetic: "",
+        exEn: `We learned the word ${en} today.`,
+        exFa: `ما امروز واژه «${fa}» را یاد گرفتیم.`
+      })),
+      exercises: []
+    }));
+    CURRICULUM_UNITS.push({
+      id: `generated_${level.toLowerCase()}`,
+      level,
+      levelTitle: LEVEL_LABELS[level],
+      titleFa: `دوره کامل ${LEVEL_LABELS[level]}`,
+      descFa: `۶ درس موضوعی، واژگان کاربردی و تمرین‌های شنیداری و نوشتاری سطح ${level}`,
+      lessons
+    });
+  });
+
+  function getNextLevel(level) {
+    const index = LEVEL_ORDER.indexOf(level);
+    return index >= 0 && index < LEVEL_ORDER.length - 1 ? LEVEL_ORDER[index + 1] : null;
+  }
+
   function expandLessonPractice() {
     CURRICULUM_UNITS.forEach((unit) => unit.lessons.forEach((lesson) => {
       const words = lesson.newWords || [];
@@ -427,9 +526,7 @@ if (Capacitor.isNativePlatform()) {
   }
 
   function getSelectedCurriculumLevel(level = "A0") {
-    if (level === "A0") return "A0";
-    if (level === "A1" || level === "A2") return "A1";
-    return "B1";
+    return LEVEL_ORDER.includes(level) ? level : "A0";
   }
 
   function getSelectedUnits(level = state.selectedLevel || "A0") {
@@ -463,6 +560,7 @@ if (Capacitor.isNativePlatform()) {
       onboardingCompleted: false,
       nickname: "",
       levelExamPassed: false,
+      levelExamsPassed: {},
       selectedLevel: "A0",
       dailyGoalMinutes: 10,
       xp: 0,
@@ -505,6 +603,7 @@ if (Capacitor.isNativePlatform()) {
       return {
         ...base,
         ...parsed,
+        levelExamsPassed: { ...(parsed.levelExamPassed ? { A0: true } : {}), ...(parsed.levelExamsPassed || {}) },
         lessonProgress: mergedLessons,
         vocabulary: Array.isArray(parsed.vocabulary) ? parsed.vocabulary : [],
         achievements: Array.isArray(parsed.achievements) && parsed.achievements.length > 0 ? parsed.achievements : base.achievements,
@@ -593,6 +692,8 @@ if (Capacitor.isNativePlatform()) {
   let tempGoal = 10;
   let tempName = "";
   let activeExam = false;
+  let examLevel = "A0";
+  let promotionLevel = null;
   let examQuestions = [];
   let examIndex = 0;
   let examCorrect = 0;
@@ -1428,18 +1529,19 @@ if (Capacitor.isNativePlatform()) {
   }
 
   function startLevelExam() {
-    const words = getSelectedLessons("A0").flatMap((lesson) => lesson.newWords || []);
-    examQuestions = Array.from({ length: 20 }, (_, index) => {
-      const word = words[index % words.length];
+    examLevel = state.selectedLevel;
+    const words = getSelectedLessons(examLevel).flatMap((lesson) => lesson.newWords || []);
+    const uniqueWords = [...new Map(words.map((word) => [word.en, word])).values()];
+    const shuffledWords = [...uniqueWords].sort(() => Math.random() - 0.5).slice(0, 20);
+    examQuestions = shuffledWords.map((word, index) => {
       const reverse = index % 2 === 1;
-      const pool = reverse ? words.map((w) => w.en) : words.map((w) => w.fa);
+      const pool = reverse ? uniqueWords.map((w) => w.en) : uniqueWords.map((w) => w.fa);
       const answer = reverse ? word.en : word.fa;
-      const distractors = pool.filter((value) => value !== answer);
-      const options = [answer, ...distractors.slice((index * 3) % Math.max(1, distractors.length), (index * 3) % Math.max(1, distractors.length) + 3)];
-      while (options.length < 4) options.push(pool[(options.length + index) % pool.length]);
+      const distractors = [...new Set(pool.filter((value) => value !== answer))].sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [answer, ...distractors].sort(() => Math.random() - 0.5);
       return {
         prompt: reverse ? word.fa : word.en,
-        options: [...new Set(options)].slice(0, 4),
+        options,
         answer,
         instruction: reverse ? "معادل انگلیسی این عبارت کدام است؟" : "معنی فارسی این واژه چیست؟"
       };
@@ -1459,7 +1561,7 @@ if (Capacitor.isNativePlatform()) {
     return `
       <div class="joghd-phone-frame" style="padding:18px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-          <strong>آزمون ورود به سطح متوسط</strong>
+          <strong>آزمون پایان سطح ${examLevel} • ${LEVEL_LABELS[examLevel]}</strong>
           <span>سؤال ${examIndex + 1} از ۲۰</span>
         </div>
         <div class="progress-track" style="margin-bottom:20px;"><div class="progress-fill" style="width:${((examIndex + 1) / 20) * 100}%"></div></div>
@@ -1478,25 +1580,27 @@ if (Capacitor.isNativePlatform()) {
 
   function renderExamResult() {
     const passed = examResult.passed;
+    const next = getNextLevel(examLevel);
     return `
       <div class="joghd-phone-frame" style="padding:24px;justify-content:center;align-items:center;text-align:center;">
         ${owlSvg(passed ? "WELCOME" : "BOOK", 145)}
         <h1 style="font-size:25px;">${passed ? "آفرین، قهرمان جغد!" : "یک بار دیگر تلاش کن!"}</h1>
         <p style="font-size:18px;color:var(--emerald);font-weight:800;">${examResult.score} از ۲۰ پاسخ درست</p>
-        <p style="line-height:1.8;color:var(--muted-text);">${passed ? "تو با موفقیت آزمون را پشت سر گذاشتی. از امروز وارد سطح متوسط می‌شوی؛ مسیر تازه‌ای از واژه‌ها، جمله‌سازی و مکالمه در انتظارت است!" : "برای ورود به سطح متوسط باید حداقل ۱۶ پاسخ درست داشته باشی. درس‌هایت محفوظ است؛ کمی مرور کن و دوباره امتحان بده."}</p>
-        <button class="btn-primary-3d" id="btn-exam-result-action">${passed ? "شروع سطح متوسط" : "تلاش دوباره در آزمون"}</button>
+        <p style="line-height:1.8;color:var(--muted-text);">${passed ? (next ? `آزمون سطح ${examLevel} را با موفقیت گذراندی! از امروز وارد سطح ${next}، یعنی «${LEVEL_LABELS[next]}» می‌شوی. به مسیر تازه‌ات افتخار کن؛ هر قدمت تو را به تسلط بیشتر نزدیک می‌کند!` : "تو آزمون نهایی C2 را هم با موفقیت گذراندی! تمام مسیر هفت‌گانه جغد را به پایان رساندی؛ این دستاورد فوق‌العاده است.") : `برای قبولی در آزمون سطح ${examLevel} باید حداقل ۱۶ پاسخ درست داشته باشی. درس‌هایت محفوظ است؛ مرور کن و دوباره امتحان بده.`}</p>
+        <button class="btn-primary-3d" id="btn-exam-result-action">${passed ? "دیدن پیام تبریک" : "تلاش دوباره در آزمون"}</button>
       </div>
     `;
   }
 
   function renderPromotion() {
+    const completedAll = !promotionLevel;
     return `
       <div class="joghd-phone-frame" style="padding:24px;justify-content:center;align-items:center;text-align:center;">
         ${owlSvg("WELCOME", 155)}
         <div style="color:var(--emerald);font-weight:800;">تبریک ${escapeHtml(state.nickname)}! 🎉</div>
-        <h1 style="font-size:26px;">به سطح متوسط رسیدی!</h1>
-        <p style="line-height:1.8;color:var(--muted-text);">تو با پشتکار تمام تمرین‌های مبتدی را انجام دادی و آزمون ۲۰ سؤالی را با موفقیت گذراندی. حالا ماجراجویی تازه‌ات در سطح A2 شروع می‌شود.</p>
-        <button class="btn-primary-3d" id="btn-start-medium">شروع یادگیری سطح متوسط</button>
+        <h1 style="font-size:26px;">${completedAll ? "قهرمان واقعی جغد شدی!" : `به سطح ${promotionLevel} رسیدی!`}</h1>
+        <p style="line-height:1.8;color:var(--muted-text);">${completedAll ? "تو تمام هفت سطح زبان انگلیسی را با موفقیت پشت سر گذاشتی. تلاش و پشتکارت شایسته تحسین است!" : `با تلاش و پشتکار، آزمون سطح قبلی را با موفقیت گذراندی. حالا وارد مرحله «${LEVEL_LABELS[promotionLevel]}» شدی. درس‌های تازه و چالش‌های جذاب منتظرت هستند؛ به خودت افتخار کن!`}</p>
+        <button class="btn-primary-3d" id="btn-start-medium">${completedAll ? "بازگشت به خانه" : `شروع یادگیری سطح ${promotionLevel}`}</button>
       </div>
     `;
   }
@@ -1752,9 +1856,9 @@ if (Capacitor.isNativePlatform()) {
           finalizeLessonProgress(lesson, accuracy, correctCount);
         }
         activeLessonId = null;
-        const beginnerLessons = getSelectedLessons("A0");
-        const beginnerComplete = beginnerLessons.length > 0 && beginnerLessons.every((item) => state.lessonProgress[item.id]?.completed);
-        if (state.selectedLevel === "A0" && beginnerComplete && !state.levelExamPassed) {
+        const currentLevelLessons = getSelectedLessons(state.selectedLevel);
+        const currentLevelComplete = currentLevelLessons.length > 0 && currentLevelLessons.every((item) => state.lessonProgress[item.id]?.completed);
+        if (currentLevelComplete && !state.levelExamsPassed?.[state.selectedLevel]) {
           startLevelExam();
         }
         renderApp();
@@ -1792,9 +1896,13 @@ if (Capacitor.isNativePlatform()) {
         activeExam = false;
         examResult = { passed, score: examCorrect };
         if (passed) {
-          state.levelExamPassed = true;
-          state.selectedLevel = "A2";
-          unlockSelectedStartingLesson("A2");
+          state.levelExamsPassed = { ...(state.levelExamsPassed || {}), [examLevel]: true };
+          promotionLevel = getNextLevel(examLevel);
+          if (promotionLevel) {
+            state.selectedLevel = promotionLevel;
+            unlockSelectedStartingLesson(promotionLevel);
+          }
+          state.levelExamPassed = Boolean(state.levelExamsPassed.A0);
           persistState();
         }
       }
