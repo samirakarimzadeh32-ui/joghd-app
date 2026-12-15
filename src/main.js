@@ -756,6 +756,18 @@ if (Capacitor.isNativePlatform()) {
     return icons[key] || "📘";
   }
 
+  function getWordImagePath(word) {
+    const key = String(word || "").toLowerCase().trim();
+    const images = {
+      apple:"apple", bread:"bread", milk:"milk", water:"water",
+      cat:"cat", dog:"dog", bird:"bird", fish:"fish",
+      bag:"backpack", backpack:"backpack", pencil:"pencil", pen:"pencil",
+      book:"book", chair:"chair", home:"house", house:"house",
+      door:"door", tree:"tree", sun:"sun"
+    };
+    return images[key] ? `/lesson-images/${images[key]}.webp` : "";
+  }
+
   function expandLessonPractice() {
     const grammarByLevel = {
       A0: { prompt:"I ___ a student.", answer:"am", options:["am","is","are","be"], tip:"با I از am استفاده می‌کنیم." },
@@ -805,7 +817,7 @@ if (Capacitor.isNativePlatform()) {
         generated.push({
           type:"PICTURE_CHOICE", joghdExtra:true, wordId:word.id,
           instruction:"به تصویر نگاه کن و واژه درست را انتخاب کن",
-          prompt:word.fa, emoji:getWordEmoji(word.en), options:[word.en,...allEn.filter((v)=>v!==word.en)].slice(0,4),
+          prompt:word.fa, emoji:getWordEmoji(word.en), imageSrc:getWordImagePath(word.en), options:[word.en,...allEn.filter((v)=>v!==word.en)].slice(0,4),
           answer:word.en, explanation:`این تصویر به واژه ${word.en} اشاره می‌کند؛ یعنی ${word.fa}.`
         });
       });
@@ -1441,7 +1453,7 @@ if (Capacitor.isNativePlatform()) {
                         (w) => `
                         <div class="joghd-card" style="padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
                           <div>
-                            <div style="font-size:26px;margin-bottom:4px;">${getWordEmoji(w.en)}</div>
+                            ${getWordImagePath(w.en) ? `<img src="${getWordImagePath(w.en)}" alt="${escapeHtml(w.en)}" loading="lazy" style="width:76px;height:76px;object-fit:contain;border-radius:14px;margin-bottom:5px;" />` : `<div style="font-size:26px;margin-bottom:4px;">${getWordEmoji(w.en)}</div>`}
             <div class="ltr-box" style="font-weight:700;font-size:17px;">${w.en}</div>
                             <div style="font-size:13.5px;">معنی: <strong>${w.fa}</strong> (${w.phonetic})</div>
                             <div style="font-size:12.5px;color:var(--forest);">مثال: ${w.exFa}</div>
@@ -1576,7 +1588,7 @@ if (Capacitor.isNativePlatform()) {
           }
 
           <div class="joghd-card" style="margin-bottom:14px;">
-            ${ex.emoji ? `<div style="font-size:44px;text-align:center;margin-bottom:8px;">${ex.emoji}</div>` : ""}
+            ${ex.imageSrc ? `<img src="${escapeHtml(ex.imageSrc)}" alt="${escapeHtml(ex.prompt || "آموزش تصویری")}" loading="lazy" style="display:block;width:170px;height:150px;object-fit:contain;margin:0 auto 10px;border-radius:16px;background:#fff;" />` : ex.emoji ? `<div style="font-size:44px;text-align:center;margin-bottom:8px;">${ex.emoji}</div>` : ""}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <div class="${promptIsEn ? "ltr-box" : ""}" style="font-size:17px;font-weight:700;white-space:pre-line;">${exercisePrompt}</div>
               ${
