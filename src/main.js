@@ -420,7 +420,7 @@ if (Capacitor.isNativePlatform()) {
     ],
     A2: [
       ["سفر و اقامت", [["passport","گذرنامه"],["luggage","بار سفر"],["reservation","رزرو"],["arrival","ورود"],["departure","حرکت"],["accommodation","محل اقامت"]]],
-      ["رستوران و سفارش", [["menu","منو"],[" 주문","سفارش"],["bill","صورتحساب"],["delicious","خوشمزه"],["ingredient","ماده غذایی"],["dessert","دسر"]]],
+      ["رستوران و سفارش", [["menu","منو"],["order","سفارش"],["bill","صورتحساب"],["delicious","خوشمزه"],["ingredient","ماده غذایی"],["dessert","دسر"]]],
       ["رفت‌وآمد", [["traffic","ترافیک"],["journey","سفر"],["platform","سکو"],["ticket","بلیت"],["direction","جهت"],["crossroad","چهارراه"]]],
       ["تندرستی و سبک زندگی", [["exercise","ورزش"],["diet","رژیم غذایی"],["symptom","نشانه بیماری"],["appointment","قرار ملاقات"],["recovery","بهبودی"],["stress","فشار روانی"]]],
       ["ارتباطات روزمره", [["message","پیام"],["invite","دعوت کردن"],["reply","پاسخ دادن"],["conversation","گفت‌وگو"],["promise","قول"],["suggest","پیشنهاد دادن"]]],
@@ -456,7 +456,7 @@ if (Capacitor.isNativePlatform()) {
       ["مفاهیم انتزاعی", [["ineffable","توصیف‌ناپذیر"],["transience","ناپایداری"],["dichotomy","دوگانگی"],["subjectivity","ذهنیت‌گرایی"],["resilience","تاب‌آوری"],["serendipity","کشف خوشایند اتفاقی"]]],
       ["واژگان آکادمیک", [["paradigm","الگوواره"],["discourse","گفتمان"],["taxonomy","رده‌بندی"],["heuristic","میان‌بُر ذهنی"],["proposition","گزاره"],["corollary","نتیجه فرعی"]]],
       ["ترکیب‌های پیشرفته", [["bear in mind","در نظر داشتن"],["come to terms with","کنار آمدن با"],["shed light on","روشن کردن موضوع"],["take precedence","اولویت داشتن"],["draw a distinction","تمایز قائل شدن"],["reach a consensus","به توافق رسیدن"]]],
-      ["دقت در استدلال", [["concede","پذیرفتن از روی استدلال"],[" refute","رد کردن"],["corroborate","تأیید با شواهد"],["extrapolate","برون‌یابی کردن"],["reconcile","سازگار کردن"],["qualify","محدود و دقیق کردن"]]]
+      ["دقت در استدلال", [["concede","پذیرفتن از روی استدلال"],["refute","رد کردن"],["corroborate","تأیید با شواهد"],["extrapolate","برون‌یابی کردن"],["reconcile","سازگار کردن"],["qualify","محدود و دقیق کردن"]]]
     ]
   };
   LEVEL_ORDER.forEach((level) => {
