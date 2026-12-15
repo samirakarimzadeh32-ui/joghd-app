@@ -479,6 +479,7 @@ if (Capacitor.isNativePlatform()) {
     A0: [
 ["حروف بزرگ و کوچک", [["uppercase","حروف بزرگ"],["lowercase","حروف کوچک"],["capital letter","حرف بزرگ"],["small letter","حرف کوچک"],["alphabet","الفبا"],["spell","هجی کردن"]]],
       ["صدای واکه‌ها", [["vowel","واکه"],["short sound","صدای کوتاه"],["long sound","صدای کشیده"],["sound","صدا"],["listen","گوش دادن"],["repeat","تکرار کردن"]]],
+      ["ترکیب حروف و تلفظ", [["sh","صدای ش"],["ch","صدای چ"],["th","صدای بین‌دندانی"],["ph","صدای ف"],["ee","صدای ای کشیده"],["oo","صدای او"]]],
       ["دستورهای کلاس", [["listen","گوش کن"],["repeat","تکرار کن"],["open","باز کن"],["close","ببند"],["stand up","بلند شو"],["sit down","بنشین"]]],
       ["عددهای بیشتر", [["four","چهار"],["five","پنج"],["six","شش"],["seven","هفت"],["eight","هشت"],["nine","نه"]]],
       ["وسایل آشپزخانه", [["spoon","قاشق"],["fork","چنگال"],["plate","بشقاب"],["cup","فنجان"],["bowl","کاسه"],["bottle","بطری"]]],
@@ -1461,7 +1462,7 @@ if (Capacitor.isNativePlatform()) {
                           <div>
                             ${getWordImagePosition(w.en) ? `<div role="img" aria-label="${escapeHtml(w.en)}" style="width:76px;height:76px;background-image:url(/lesson-images/flashcards.svg);background-size:400% 400%;background-position:${getWordImagePosition(w.en)};background-repeat:no-repeat;border-radius:14px;margin-bottom:5px;"></div>` : `<div style="font-size:26px;margin-bottom:4px;">${getWordEmoji(w.en)}</div>`}
             <div class="ltr-box" style="font-weight:700;font-size:17px;">${w.en}</div>
-                            <div style="font-size:13.5px;">معنی: <strong>${w.fa}</strong> (${w.phonetic})</div>
+                            <div style="font-size:13.5px;">معنی: <strong>${w.fa}</strong> ${w.phonetic ? `(${w.phonetic})` : `<span style="color:var(--muted-text);">برای شنیدن تلفظ، دکمه صوتی را بزن.</span>`}</div>
                             <div style="font-size:12.5px;color:var(--forest);">مثال: ${w.exFa}</div>
                           </div>
                           <button class="chip-btn" data-speak="${escapeHtml(w.en)}">🔊</button>
@@ -2342,10 +2343,9 @@ if (Capacitor.isNativePlatform()) {
       btnSkipSp.addEventListener("click", () => {
         const lesson = findLessonById(activeLessonId);
         const ex = lesson?.exercises[exIndex];
-        speechOutput = ex?.answer || "spoken";
+        speechOutput = "";
         checkedAnswer = true;
-        lastAnswerCorrect = true;
-        correctCount += 1;
+        lastAnswerCorrect = false;
         renderApp();
       });
     }
