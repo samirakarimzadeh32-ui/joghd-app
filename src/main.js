@@ -1,4 +1,5 @@
 import { Capacitor } from '@capacitor/core';
+import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import './style.css';
 
 if (Capacitor.isNativePlatform()) {
@@ -505,20 +506,34 @@ if (Capacitor.isNativePlatform()) {
     }
   }
 
-  function speakText(text, slow = false) {
-    if (!state.settings.sound) return;
+  async function speakText(text, slow = false) {
+    if (!state.settings.sound) {
+      showToast("صدای برنامه خاموش است؛ از تنظیمات، گزینه «صدا و تلفظ» را روشن کنید.");
+      return;
+    }
+    if (Capacitor.isNativePlatform()) {
+      try {
+        await TextToSpeech.stop();
+        await TextToSpeech.speak({ text: String(text || ""), lang: "en-US", rate: slow ? 0.6 : 0.95, pitch: 1.0, volume: 1.0 });
+        showToast(slow ? "پخش آهسته تلفظ" : "در حال پخش تلفظ");
+        return;
+      } catch (_) {
+        showToast("موتور گفتار اندروید آماده نیست؛ زبان انگلیسی گفتار را در تنظیمات گوشی نصب کنید.");
+        return;
+      }
+    }
     try {
       if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
+        const utter = new SpeechSynthesisUtterance(String(text || ""));
         utter.lang = "en-US";
         utter.rate = slow ? 0.6 : 0.95;
         window.speechSynthesis.speak(utter);
-        showToast(slow ? `پخش آهسته: ${text}` : `در حال پخش: ${text}`);
+        showToast(slow ? "پخش آهسته تلفظ" : "در حال پخش تلفظ");
         return;
       }
     } catch (_) {}
-    showToast("پخش صوتی در این مرورگر در دسترس نیست؛ متن تمرین نمایش داده شده است.");
+    showToast("پخش صوت در این مرورگر پشتیبانی نمی‌شود.");
   }
 
   function triggerHaptic() {
@@ -915,6 +930,7 @@ if (Capacitor.isNativePlatform()) {
     }
 
     const ex = lesson.exercises[exIndex];
+    const exercisePrompt = ex.prompt ?? (ex.type === "WORD_MATCHING" ? "کلمات انگلیسی را به معنی فارسی وصل کنید" : "");
     const progressPct = ((exIndex + 1) / lesson.exercises.length) * 100;
 
     let exerciseBody = "";
@@ -1021,7 +1037,7 @@ if (Capacitor.isNativePlatform()) {
           <div class="joghd-card" style="margin-bottom:14px;">
             ${ex.emoji ? `<div style="font-size:44px;text-align:center;margin-bottom:8px;">${ex.emoji}</div>` : ""}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <div class="${promptIsEn ? "ltr-box" : ""}" style="font-size:17px;font-weight:700;white-space:pre-line;">${ex.prompt}</div>
+              <div class="${promptIsEn ? "ltr-box" : ""}" style="font-size:17px;font-weight:700;white-space:pre-line;">${exercisePrompt}</div>
               ${
                 ex.audioText
                   ? `<div style="display:flex;gap:6px;">
