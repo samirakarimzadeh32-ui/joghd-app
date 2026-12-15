@@ -972,23 +972,38 @@ if (Capacitor.isNativePlatform()) {
         <p style="color:var(--muted-text);font-size:13px;">اسمت را وارد کن تا جغد با اسم خودت تشویقت کند.</p>
         <input id="input-onboarding-name" type="text" maxlength="32" value="${escapeHtml(tempName)}" placeholder="مثلاً سارا" style="width:100%;padding:14px;border:2px solid var(--emerald);border-radius:14px;font:inherit;text-align:center;background:white;" />
       `;
+    } else if (onboardingStep === 7) {
+      const purposes = [
+        { id:"conversation", label:"مکالمه و زندگی روزمره", emoji:"💬" },
+        { id:"travel", label:"سفر و گردشگری", emoji:"✈️" },
+        { id:"work", label:"کار و پیشرفت شغلی", emoji:"💼" },
+        { id:"study", label:"تحصیل و آزمون", emoji:"🎓" },
+        { id:"culture", label:"فیلم، کتاب و سرگرمی", emoji:"🎬" }
+      ];
+      bodyHtml = `
+        <h2 style="margin:0 0 14px;font-size:20px;">برای چه چیزی انگلیسی یاد می‌گیری؟</h2>
+        <div style="display:flex;flex-direction:column;gap:9px;width:100%;">
+          ${purposes.map((p)=>`<button class="option-btn ${tempPurpose===p.id?"selected":""}" data-pick-purpose="${p.id}">${p.emoji} ${p.label}</button>`).join("")}
+        </div>
+      `;
     } else {
       bodyHtml = `
-        ${owlSvg("WELCOME", 130)}
+        <img src="./icon.png" alt="نشان جغد" style="width:132px;height:132px;object-fit:contain;border-radius:28px;" />
         <h2 style="margin:16px 0 10px;font-size:23px;">آماده‌ای انگلیسی رو شروع کنیم؟</h2>
         <p style="color:var(--muted-text);line-height:1.7;">${tempName ? `سلام ${escapeHtml(tempName)}!` : "زبان‌آموز عزیز"} سطح انتخابی: <strong>${tempLevel}</strong> • هدف روزانه: <strong>${tempGoal} دقیقه</strong></p>
+        <p style="color:var(--muted-text);font-size:13px;">هدف تو: <strong>${({conversation:"مکالمه",travel:"سفر",work:"کار",study:"تحصیل",culture:"سرگرمی"})[tempPurpose]}</strong></p>
       `;
     }
 
-    const ctaText = onboardingStep === 1 ? "شروع کنیم" : onboardingStep === 7 ? "بزن بریم!" : "ادامه";
+    const ctaText = onboardingStep === 1 ? "شروع کنیم" : onboardingStep === 8 ? "شروع یادگیری" : "ادامه";
 
     return `
       <div class="joghd-phone-frame" style="padding:22px;justify-content:space-between;">
         <div>
           <div class="progress-track">
-            <div class="progress-fill" style="width:${(onboardingStep / 7) * 100}%"></div>
+            <div class="progress-fill" style="width:${(onboardingStep / 8) * 100}%"></div>
           </div>
-          <div style="font-size:12px;color:var(--muted-text);margin-top:6px;">مرحله ${onboardingStep} از ۷</div>
+          <div style="font-size:12px;color:var(--muted-text);margin-top:6px;">مرحله ${onboardingStep} از ۸</div>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 0;">
           ${bodyHtml}
@@ -1019,7 +1034,7 @@ if (Capacitor.isNativePlatform()) {
       ${renderTopStatusBar()}
       <div class="main-content">
         <div class="joghd-card" style="display:flex;align-items:center;gap:12px;">
-          ${owlSvg("WELCOME", 78)}
+          <img src="./icon.png" alt="جغد" style="width:78px;height:78px;object-fit:contain;border-radius:18px;" />
           <div>
             <div style="font-size:18px;font-weight:700;">سلام ${escapeHtml(state.nickname)}!</div>
             <div style="font-size:13.5px;color:var(--muted-text);margin-top:4px;">امروز چقدر پیشرفت کردی؟ هر روز باهوش‌تر!</div>
@@ -1421,7 +1436,16 @@ if (Capacitor.isNativePlatform()) {
           ${owlSvg("WELCOME", 86)}
           <div style="margin-top:10px;text-align:right;">
             <label style="font-size:13px;color:var(--muted-text);display:block;margin-bottom:4px;">نام نمایشی شما</label>
-            <input id="input-nickname" type="text" value="${escapeHtml(state.nickname)}" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--locked-gray);font-family:inherit;font-size:15px;" />
+            <input id="input-nickname" type="text" value="${escapeHtml(state.nickname)}" maxlength="32" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--locked-gray);font-family:inherit;font-size:15px;" />
+            <label style="font-size:13px;color:var(--muted-text);display:block;margin:12px 0 4px;">هدف یادگیری</label>
+            <select id="select-learning-purpose" style="width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--locked-gray);font:inherit;background:white;">
+              <option value="conversation" ${state.learningPurpose==="conversation"?"selected":""}>مکالمه و زندگی روزمره</option>
+              <option value="travel" ${state.learningPurpose==="travel"?"selected":""}>سفر و گردشگری</option>
+              <option value="work" ${state.learningPurpose==="work"?"selected":""}>کار و پیشرفت شغلی</option>
+              <option value="study" ${state.learningPurpose==="study"?"selected":""}>تحصیل و آزمون</option>
+              <option value="culture" ${state.learningPurpose==="culture"?"selected":""}>فیلم، کتاب و سرگرمی</option>
+            </select>
+            <button class="btn-primary-3d" id="btn-save-profile" style="margin-top:12px;">ذخیره اطلاعات پروفایل</button>
           </div>
         </div>
 
@@ -1429,6 +1453,7 @@ if (Capacitor.isNativePlatform()) {
           <div style="font-weight:700;margin-bottom:8px;">📊 آمار و پیشرفت</div>
           <div style="font-size:14px;margin-bottom:4px;">• مجموع XP: <strong>${state.xp}</strong></div>
           <div style="font-size:14px;margin-bottom:4px;">• سطح انتخاب‌شده: <strong>${state.selectedLevel}</strong></div>
+          <div style="font-size:14px;margin-bottom:4px;">• آزمون‌های قبول‌شده: <strong>${Object.keys(state.levelExamsPassed || {}).filter((level)=>state.levelExamsPassed[level]).length} از ۷</strong></div>
           <div style="font-size:14px;margin-bottom:4px;">• درس‌های تکمیل‌شده: <strong>${completedCount}</strong></div>
           <div style="font-size:14px;margin-bottom:4px;">• واژگان ثبت‌شده: <strong>${state.vocabulary.length}</strong></div>
           <div style="font-size:14px;">• استریک فعلی / بهترین: <strong>${state.streak} / ${state.bestStreak} روز</strong></div>
@@ -1775,7 +1800,7 @@ if (Capacitor.isNativePlatform()) {
             return;
           }
         }
-        if (onboardingStep < 7) {
+        if (onboardingStep < 8) {
           onboardingStep += 1;
           renderApp();
         } else {
@@ -1783,6 +1808,7 @@ if (Capacitor.isNativePlatform()) {
           state.selectedLevel = tempLevel;
           state.dailyGoalMinutes = tempGoal;
           state.nickname = tempName.trim() || "زبان‌آموز جغد";
+          state.learningPurpose = tempPurpose;
           unlockSelectedStartingLesson(tempLevel);
           persistState();
           renderApp();
@@ -1797,11 +1823,31 @@ if (Capacitor.isNativePlatform()) {
       });
     });
 
+    document.querySelectorAll("[data-pick-purpose]").forEach((el) => {
+      el.addEventListener("click", () => {
+        tempPurpose = el.getAttribute("data-pick-purpose");
+        renderApp();
+      });
+    });
+
     document.querySelectorAll("[data-pick-goal]").forEach((el) => {
       el.addEventListener("click", () => {
         tempGoal = Number(el.getAttribute("data-pick-goal"));
         renderApp();
       });
+    });
+
+    const saveProfile = document.getElementById("btn-save-profile");
+    if (saveProfile) saveProfile.addEventListener("click", () => {
+      const nickname = (document.getElementById("input-nickname")?.value || "").trim();
+      if (!nickname) {
+        showToast("نام نمایشی را وارد کن.");
+        return;
+      }
+      state.nickname = nickname.slice(0,32);
+      state.learningPurpose = document.getElementById("select-learning-purpose")?.value || "conversation";
+      persistState();
+      showToast("اطلاعات پروفایل ذخیره شد.");
     });
 
     const btnCont = document.getElementById("btn-continue-learning");
