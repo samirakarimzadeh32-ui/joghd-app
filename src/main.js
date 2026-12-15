@@ -2002,20 +2002,54 @@ if (Capacitor.isNativePlatform()) {
     examLevel = state.selectedLevel;
     const words = getSelectedLessons(examLevel).flatMap((lesson) => lesson.newWords || []);
     const uniqueWords = [...new Map(words.map((word) => [word.en, word])).values()];
-    const shuffledWords = [...uniqueWords].sort(() => Math.random() - 0.5).slice(0, 20);
-    examQuestions = shuffledWords.map((word, index) => {
+    const shuffledWords = [...uniqueWords].sort(() => Math.random() - 0.5);
+    const wordQuestions = shuffledWords.slice(0, 10).map((word, index) => {
       const reverse = index % 2 === 1;
       const pool = reverse ? uniqueWords.map((w) => w.en) : uniqueWords.map((w) => w.fa);
       const answer = reverse ? word.en : word.fa;
       const distractors = [...new Set(pool.filter((value) => value !== answer))].sort(() => Math.random() - 0.5).slice(0, 3);
-      const options = [answer, ...distractors].sort(() => Math.random() - 0.5);
       return {
         prompt: reverse ? word.fa : word.en,
-        options,
+        options: [answer, ...distractors].sort(() => Math.random() - 0.5),
         answer,
         instruction: reverse ? "معادل انگلیسی این عبارت کدام است؟" : "معنی فارسی این واژه چیست؟"
       };
     });
+
+    const skillExercises = getSelectedLessons(examLevel)
+      .flatMap((lesson) => lesson.exercises || [])
+      .filter((ex) => ["LISTENING_CHOICE", "GRAMMAR_CHOICE", "CONVERSATION", "STORY_COMPREHENSION", "FILL_IN_BLANK"].includes(ex.type)
+        && Array.isArray(ex.options) && ex.options.length >= 2 && ex.options.includes(ex.answer));
+    const pick = (type, count) => {
+      const pool = skillExercises.filter((ex) => ex.type === type);
+      const unique = [...new Map(pool.map((ex) => [String(ex.audioText || ex.prompt || "") + "|" + ex.answer, ex])).values()];
+      return unique.sort(() => Math.random() - 0.5).slice(0, count).map((ex) => ({
+        prompt: ex.type === "LISTENING_CHOICE" ? "به صوت گوش بده و گزینه درست را انتخاب کن" : ex.prompt,
+        options: [...ex.options],
+        answer: ex.answer,
+        audioText: ex.audioText || "",
+        instruction: ex.instruction || "گزینه درست را انتخاب کن"
+      }));
+    };
+    const skillQuestions = [
+      ...pick("LISTENING_CHOICE", 4),
+      ...pick("GRAMMAR_CHOICE", 1),
+      ...pick("CONVERSATION", 1),
+      ...pick("STORY_COMPREHENSION", 2),
+      ...pick("FILL_IN_BLANK", 2)
+    ];
+    const combined = [...wordQuestions, ...skillQuestions].sort(() => Math.random() - 0.5);
+    examQuestions = combined.slice(0, 20);
+
+    if (examQuestions.length < 20) {
+      const fallback = shuffledWords.slice(10).map((word) => ({
+        prompt: word.en,
+        options: [word.fa, ...uniqueWords.filter((w) => w.en !== word.en).slice(0, 3).map((w) => w.fa)],
+        answer: word.fa,
+        instruction: "معنی فارسی این واژه چیست؟"
+      }));
+      examQuestions.push(...fallback.slice(0, 20 - examQuestions.length));
+    }
     examIndex = 0;
     examCorrect = 0;
     examSelected = null;
@@ -2037,7 +2071,10 @@ if (Capacitor.isNativePlatform()) {
         <div class="progress-track" style="margin-bottom:20px;"><div class="progress-fill" style="width:${((examIndex + 1) / 20) * 100}%"></div></div>
         <div class="joghd-card" style="text-align:center;margin-bottom:16px;">
           <div style="font-size:13px;color:var(--muted-text);margin-bottom:10px;">${q.instruction}</div>
-          <div class="${/^[A-Za-z]/.test(q.prompt) ? "ltr-box" : ""}" style="font-size:25px;font-weight:800;">${escapeHtml(q.prompt)}</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <div class="${/^[A-Za-z]/.test(q.prompt) ? "ltr-box" : ""}" style="font-size:25px;font-weight:800;">${escapeHtml(q.prompt)}</div>
+            ${q.audioText ? `<button class="chip-btn" data-speak="${escapeHtml(q.audioText)}">🔊 پخش صوت</button>` : ""}
+          </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           ${q.options.map((option) => `<button class="option-btn ${/^[A-Za-z]/.test(option) ? "ltr-box" : ""} ${examSelected === option ? "selected" : ""}" data-exam-option="${escapeHtml(option)}" ${examChecked ? "disabled" : ""}>${escapeHtml(option)}</button>`).join("")}
