@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import './style.css';
+import './offline-hub.js';
 
 if (Capacitor.isNativePlatform()) {
   document.documentElement.setAttribute('data-platform', 'android');

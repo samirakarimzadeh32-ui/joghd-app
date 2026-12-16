@@ -1,0 +1,12 @@
+#joghd-offline-launcher{position:fixed;left:14px;bottom:84px;z-index:49;width:48px;height:48px;border:0;border-radius:50%;background:#123d32;color:#fff;font-size:23px;box-shadow:0 4px 14px #123d3244;cursor:pointer}
+.joghd-hub-overlay{position:fixed;inset:0;z-index:1000;background:#10231dcc;display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit;direction:rtl}
+.jh-card{width:min(100%,440px);max-height:88vh;overflow:auto;background:#fff8e9;color:#243746;border-radius:24px;padding:18px;box-shadow:0 18px 60px #0005}
+.jh-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #dce5df;padding-bottom:12px}
+.jh-head h2{margin:4px 0;font-size:21px}.jh-head small{color:#16845a;font-weight:800;letter-spacing:1px}
+.jh-btn{border:1px solid #cbd9d1;border-radius:13px;padding:12px;background:white;color:#183d32;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.jh-close{padding:8px 10px}.jh-primary{background:#20a66a;color:white;border:0;width:100%;margin-top:8px}
+.jh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.jh-stats div{background:#e5f7e9;border-radius:14px;padding:12px;text-align:center}.jh-stats b,.jh-stats small{display:block}.jh-stats b{font-size:20px}.jh-stats small{font-size:11px;color:#526b60}
+.jh-note,.jh-foot{font-size:12px;color:#65756d;line-height:1.7}.jh-field{display:flex;flex-direction:column;gap:7px;margin:10px 0;font-size:13px;font-weight:700}.jh-field select,.jh-field input{width:100%;border:1px solid #cbd9d1;border-radius:12px;padding:12px;background:white;font:inherit}
+.jh-card h3{margin:18px 0 8px}.jh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.jh-question{text-align:center;font-size:30px;font-weight:900;padding:24px}.jh-result{text-align:center;font-weight:800;min-height:24px}
+.jh-board{display:grid;grid-template-columns:repeat(8,1fr);border:3px solid #72583e;border-radius:8px;overflow:hidden;aspect-ratio:1}.jh-square{border:0;border-radius:0;padding:0;min-width:0;min-height:0;aspect-ratio:1;font-size:clamp(17px,5vw,26px)}.jh-square.light{background:#f0d9b5}.jh-square.dark{background:#987451;color:white}.jh-square.jh-selected{outline:3px solid #20a66a;outline-offset:-3px}
+@media(min-width:700px){#joghd-offline-launcher{left:24px;bottom:24px}}
