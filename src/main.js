@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
+import { SpeechRecognition } from '@capacitor-community/speech-recognition';
 import './style.css';
 import './offline-hub.js';
 
@@ -1976,32 +1977,71 @@ if (Capacitor.isNativePlatform()) {
     persistState();
   }
 
-  function startVoiceRecognition() {
+  async function startVoiceRecognition() {
+    speechNotice = "";
+    speechOutput = "";
+    const lesson = findLessonById(activeLessonId);
+    const ex = lesson?.exercises?.[exIndex];
+    const target = ex?.targetSpeech || ex?.answer || ex?.prompt || "";
+    const lang = ex?.speechLanguage || "en-US";
+
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const availability = await SpeechRecognition.available();
+        if (!availability.available) {
+          throw new Error("recognition-unavailable");
+        }
+        const permission = await SpeechRecognition.requestPermissions();
+        if (permission.speechRecognition !== "granted") {
+          throw new Error("microphone-permission-denied");
+        }
+        showToast("در حال گوش دادن... انگلیسی صحبت کنید");
+        const result = await SpeechRecognition.start({
+          language: lang,
+          maxResults: 1,
+          prompt: "Speak the sentence shown in JOGHD",
+          popup: true,
+          partialResults: false
+        });
+        speechOutput = result.matches?.[0] || "";
+        speechNotice = speechOutput
+          ? ""
+          : "گفتار دریافت نشد؛ دوباره تلاش کنید و اجازهٔ میکروفون را بررسی کنید.";
+        renderApp();
+        return;
+      } catch (error) {
+        speechNotice = error?.message === "microphone-permission-denied"
+          ? "دسترسی میکروفون داده نشد. از تنظیمات گوشی، اجازهٔ میکروفون JOGHD را فعال کنید."
+          : "تشخیص گفتار اندروید در دسترس نیست. سرویس گفتار گوشی و زبان انگلیسی را بررسی کنید.";
+        renderApp();
+        return;
+      }
+    }
+
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
-      speechNotice = "تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از دکمه «فعلاً نمی‌توانم صحبت کنم» استفاده کنید.";
+      speechNotice = "تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از نسخهٔ اندروید JOGHD استفاده کنید.";
       renderApp();
       return;
     }
     try {
       const rec = new SpeechRec();
-      rec.lang = "en-US";
+      rec.lang = lang;
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       rec.onresult = (event) => {
-        const transcript = event.results?.[0]?.[0]?.transcript || "";
-        speechOutput = transcript;
+        speechOutput = event.results?.[0]?.[0]?.transcript || "";
         speechNotice = "";
         renderApp();
       };
       rec.onerror = () => {
-        speechNotice = "صدا دریافت نشد. دوباره تلاش کنید یا گزینه جایگزین را بزنید.";
+        speechNotice = "صدا دریافت نشد. مجوز میکروفون و اتصال سرویس گفتار را بررسی کنید.";
         renderApp();
       };
       rec.start();
-      showToast("در حال گوش دادن... انگلیسی صحبت کنید");
+      showToast("در حال گوش دادن... صحبت کنید");
     } catch (_) {
-      speechNotice = "امکان فعال‌سازی میکروفون در این محیط وجود ندارد.";
+      speechNotice = "امکان فعال‌سازی میکروفون وجود ندارد؛ مجوز میکروفون را بررسی کنید.";
       renderApp();
     }
   }
