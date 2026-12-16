@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build JOGHD Android APK
 on:
   workflow_dispatch:
   push:
